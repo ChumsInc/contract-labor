@@ -1,7 +1,7 @@
 import {createAsyncThunk} from "@reduxjs/toolkit";
 import {fetchTemplate, fetchTemplates} from "./api";
-import {WorkTemplate} from "chums-types";
-import {RootState} from "@/app/configureStore";
+import type {WorkTemplate} from "chums-types";
+import {type RootState} from "@/app/configureStore";
 import {selectTemplatesLoading} from "./templatesSlice";
 
 export const loadTemplates = createAsyncThunk<WorkTemplate[], void>(

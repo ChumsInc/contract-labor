@@ -1,9 +1,9 @@
-import React, {useEffect} from 'react';
+import {type ChangeEvent, useEffect} from 'react';
 import {useAppDispatch, useAppSelector} from "@/app/configureStore";
 import {selectSteps} from "@/ducks/dl-steps/stepsSlice";
 import {loadCLSteps} from "@/ducks/dl-steps/actions";
-import FormSelect, {FormSelectProps} from "react-bootstrap/FormSelect";
-import {DLStep} from "chums-types";
+import FormSelect, {type FormSelectProps} from "react-bootstrap/FormSelect";
+import type {DLStep} from "chums-types";
 
 export interface DLStepsProps extends Omit<FormSelectProps, 'onChange'> {
     onChange: (step: DLStep | null) => void;
@@ -17,7 +17,7 @@ export default function DLSteps({value, onChange, ...rest}: DLStepsProps) {
         dispatch(loadCLSteps());
     }, []);
 
-    const changeHandler = (ev: React.ChangeEvent<HTMLSelectElement>) => {
+    const changeHandler = (ev: ChangeEvent<HTMLSelectElement>) => {
         const step = steps.find(s => s.stepCode === ev.target.value);
         onChange(step ?? null);
     }

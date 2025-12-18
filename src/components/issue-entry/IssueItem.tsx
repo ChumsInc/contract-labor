@@ -1,10 +1,10 @@
-import React, {useId} from "react";
+import {useId} from "react";
 import {useAppSelector} from "@/app/configureStore";
 import {selectCurrentIssueHeader} from "@/ducks/issue-entry/issueEntrySlice";
 import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
 import InputGroup from "react-bootstrap/InputGroup";
-import FormControl, {FormControlProps} from "react-bootstrap/FormControl";
+import FormControl, {type FormControlProps} from "react-bootstrap/FormControl";
 import {FormText} from "react-bootstrap";
 
 export interface IssueItemProps {

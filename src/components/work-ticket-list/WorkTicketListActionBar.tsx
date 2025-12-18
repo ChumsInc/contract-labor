@@ -1,4 +1,4 @@
-import React, {ChangeEvent, useEffect, useId} from 'react';
+import {type ChangeEvent, useEffect, useId} from 'react';
 import WorkTicketStatusBadge from "@/components/work-ticket-list/WorkTicketStatusBadge";
 import {useAppDispatch, useAppSelector} from "@/app/configureStore";
 import {loadWorkTicketStatusList} from "@/ducks/work-ticket/actions";

@@ -1,6 +1,6 @@
-import {CLIssueEntry, CLIssueResponse, SearchItem} from "chums-types";
+import type {CLIssueEntry, CLIssueResponse, SearchItem} from "chums-types";
 import {fetchJSON} from "@chumsinc/ui-utils";
-import {ReceiveCLIssueProps} from "@/ducks/issue-entry/actions";
+import type {ReceiveCLIssueProps} from "@/ducks/issue-entry/actions";
 
 export async function fetchCLIssue(arg: number): Promise<CLIssueResponse | null> {
     try {
@@ -102,5 +102,20 @@ export async function deleteCLReceipt(arg: number | string): Promise<CLIssueResp
             return Promise.reject(err);
         }
         return Promise.reject(new Error('Error in deleteCLReceipt()'));
+    }
+}
+
+export async function fetchMaxDueDays(): Promise<number> {
+    try {
+        const url = '/api/operations/production/contract-labor/issue/max-due-days.json';
+        const res = await fetchJSON<{ maxDays: number }>(url, {cache: 'no-cache'});
+        return res?.maxDays ?? 0;
+    } catch (err: unknown) {
+        if (err instanceof Error) {
+            console.debug("fetchMaxDueDays()", err.message);
+            return Promise.reject(err);
+        }
+        console.debug("fetchMaxDueDays()", err);
+        return Promise.reject(new Error('Error in fetchMaxDueDays()'));
     }
 }

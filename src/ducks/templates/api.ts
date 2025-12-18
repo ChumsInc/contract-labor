@@ -1,4 +1,4 @@
-import {WorkTemplate} from "chums-types";
+import type {WorkTemplate} from "chums-types";
 import {fetchJSON} from "@chumsinc/ui-utils";
 
 export async function fetchTemplates():Promise<WorkTemplate[]> {

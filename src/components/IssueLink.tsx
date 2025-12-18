@@ -1,7 +1,7 @@
-import React from 'react';
+import {type AnchorHTMLAttributes} from 'react';
 import {generatePath, Link} from "react-router";
 
-export interface IssueLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
+export interface IssueLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
     issueId: number | string;
     vendorNo: string;
 }

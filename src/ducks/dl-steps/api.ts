@@ -1,4 +1,4 @@
-import {DLStep} from "chums-types";
+import type {DLStep} from "chums-types";
 import {fetchJSON} from "@chumsinc/ui-utils";
 
 export async function fetchCLSteps():Promise<DLStep[]> {

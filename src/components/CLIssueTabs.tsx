@@ -1,4 +1,3 @@
-import React from 'react';
 import {Nav} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";

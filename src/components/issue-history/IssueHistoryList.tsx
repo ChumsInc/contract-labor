@@ -5,7 +5,7 @@ import {ProgressBar} from "react-bootstrap";
 import {LocalStore} from "@chumsinc/ui-utils";
 import {historyRowsPerPage} from "@/utils/storageKeys";
 import {SortableTable, TablePagination} from "@chumsinc/sortable-tables";
-import {CLIssue, SortProps} from "chums-types";
+import type {CLIssue, SortProps} from "chums-types";
 import {fields} from "./historyListFields";
 import classNames from "classnames";
 import dayjs from "dayjs";

@@ -1,8 +1,8 @@
-import {SortProps} from "@chumsinc/sortable-tables";
-import {createEntityAdapter, createSelector, createSlice, PayloadAction} from "@reduxjs/toolkit";
+import type {SortProps} from "@chumsinc/sortable-tables";
+import {createEntityAdapter, createSelector, createSlice, type PayloadAction} from "@reduxjs/toolkit";
 import {loadVendorTotals} from "./actions";
 import {sortVendorTotals} from "./utils";
-import {CLVendorWeekTotal} from "chums-types";
+import type {CLVendorWeekTotal} from "chums-types";
 
 
 export interface VendorTotalsExtraState {

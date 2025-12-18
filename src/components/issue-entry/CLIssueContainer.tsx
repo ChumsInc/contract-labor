@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react';
+import {useEffect, useState} from 'react';
 import {useParams} from "react-router";
 import Alert from "react-bootstrap/Alert";
 import {useAppDispatch, useAppSelector} from "@/app/configureStore";

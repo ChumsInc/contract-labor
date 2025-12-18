@@ -1,6 +1,6 @@
-import React, {useEffect, useState} from 'react';
+import {useEffect, useState} from 'react';
 import {useAppDispatch, useAppSelector} from "@/app/configureStore";
-import {SortableTable, SortProps, TablePagination} from "@chumsinc/sortable-tables";
+import {SortableTable, type SortProps, TablePagination} from "@chumsinc/sortable-tables";
 import {loadCurrentIssueList} from "@/ducks/issue-list/actions";
 import classNames from "classnames";
 import dayjs from "dayjs";
@@ -11,7 +11,7 @@ import {setCurrentWorkTicket} from "@/ducks/work-ticket/actions";
 import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
 import CLIssueListPrintButton from "@/components/issue-entry/CLIssueListPrintButton";
-import {CLIssue} from "chums-types";
+import type {CLIssue} from "chums-types";
 import {generatePath, useNavigate} from "react-router";
 
 const rowClassName = (row: CLIssue): string => {

@@ -1,12 +1,12 @@
-import {createEntityAdapter, createSelector, createSlice, PayloadAction} from "@reduxjs/toolkit";
-import {SortProps} from "@chumsinc/sortable-tables";
+import {createEntityAdapter, createSelector, createSlice, type PayloadAction} from "@reduxjs/toolkit";
+import type {SortProps} from "@chumsinc/sortable-tables";
 import {loadCurrentIssueList} from "./actions";
 import {LocalStore} from "@chumsinc/ui-utils";
 import {localStorageKeys} from "@/app/settings";
 import {issueListSorter} from "@/ducks/issue-list/utils";
 import {receiveCLIssue, removeCLIssueEntry, removeCLReceipt, saveCLIssueEntry} from "@/ducks/issue-entry/actions";
 import {dismissAlert} from "@chumsinc/alert-list";
-import {CLIssue} from "chums-types";
+import type {CLIssue} from "chums-types";
 
 const issueAdapter = createEntityAdapter<CLIssue, number>({
     selectId: (arg) => arg.id,

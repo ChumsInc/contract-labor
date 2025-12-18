@@ -1,7 +1,6 @@
 import {configureStore} from '@reduxjs/toolkit'
 import {combineReducers} from "redux";
-import {TypedUseSelectorHook, useDispatch, useSelector} from "react-redux";
-import vendorsReducer from "../ducks/vendors";
+import {type TypedUseSelectorHook, useDispatch, useSelector} from "react-redux";
 import issueListSlice from "@/ducks/issue-list/issueListSlice";
 import vendorTotalsSlice from "@/ducks/vendor-totals/vendorTotalsSlice";
 import issueEntrySlice from "@/ducks/issue-entry/issueEntrySlice";

@@ -1,5 +1,4 @@
-import React from 'react';
-import {CLVendorWeekTotal} from "chums-types";
+import type {CLVendorWeekTotal} from "chums-types";
 import {Card} from "react-bootstrap";
 import VendorTotalTable from "@/components/vendor-totals/VendorTotalTable";
 

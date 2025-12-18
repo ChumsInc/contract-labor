@@ -1,5 +1,5 @@
 import {fetchJSON} from "@chumsinc/ui-utils";
-import {CLVendor} from "chums-types";
+import type {CLVendor} from "chums-types";
 
 export async function fetchVendors(): Promise<CLVendor[]> {
     try {

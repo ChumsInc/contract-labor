@@ -1,5 +1,5 @@
-import React, {ChangeEvent, useId} from 'react';
-import {FormSelectProps} from "react-bootstrap/FormSelect";
+import {type ChangeEvent, useId} from 'react';
+import {type FormSelectProps} from "react-bootstrap/FormSelect";
 import {useAppDispatch, useAppSelector} from "@/app/configureStore";
 import {selectVendorNo, setVendorNo} from "@/ducks/issue-history";
 import VendorSelect from "@/components/issue-entry/VendorSelect";

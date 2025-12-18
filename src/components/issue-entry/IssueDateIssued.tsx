@@ -1,15 +1,15 @@
-import React, {ChangeEvent, useEffect, useId, useState} from 'react';
+import {type ChangeEvent, type ForwardedRef, useEffect, useId, useState} from 'react';
 import dayjs from "dayjs";
 import {useAppDispatch, useAppSelector} from "@/app/configureStore";
 import {selectCurrentIssueHeader, updateCurrentEntry} from "@/ducks/issue-entry/issueEntrySlice";
 import {toLocalizedDate} from "@/utils/dates";
 import {isCLIssue} from "@/utils/issue";
 import InputGroup from "react-bootstrap/InputGroup";
-import FormControl, {FormControlProps} from "react-bootstrap/FormControl";
+import FormControl, {type FormControlProps} from "react-bootstrap/FormControl";
 
 export interface IssueDateIssuedProps extends FormControlProps {
     containerClassName?: string;
-    ref?: React.ForwardedRef<HTMLInputElement>;
+    ref?: ForwardedRef<HTMLInputElement>;
 }
 
 export default function IssueDateIssued({containerClassName, ref, ...props}: IssueDateIssuedProps) {

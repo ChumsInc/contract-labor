@@ -1,7 +1,7 @@
 import {createAsyncThunk} from "@reduxjs/toolkit";
-import {CLVendor} from "chums-types";
+import type {CLVendor} from "chums-types";
 import {fetchVendors, postVendor} from "./api";
-import {RootState} from "@/app/configureStore";
+import {type RootState} from "@/app/configureStore";
 import {selectVendorsStatus} from "@/ducks/vendors/index";
 
 export const loadVendors = createAsyncThunk<CLVendor[]>(
@@ -10,7 +10,7 @@ export const loadVendors = createAsyncThunk<CLVendor[]>(
         return fetchVendors();
     },
     {
-        condition: (arg, {getState}) => {
+        condition: (_, {getState}) => {
             const state = getState() as RootState;
             return selectVendorsStatus(state) === 'idle';
         }

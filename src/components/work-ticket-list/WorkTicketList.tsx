@@ -1,13 +1,13 @@
-import React, {useEffect, useState} from 'react';
+import {useEffect, useState} from 'react';
 import {useAppDispatch, useAppSelector} from "@/app/configureStore";
 import {selectSortedWTList, selectWTListSort, setWTListSort} from "@/ducks/work-ticket/workTicketListSlice";
 import {SortableTable, TablePagination} from "@chumsinc/sortable-tables";
 import {setCurrentWorkTicket} from "@/ducks/work-ticket/actions";
-import {WorkTicketSortProps, WorkTicketTableRow} from "@/ducks/work-ticket/types";
+import type {WorkTicketSortProps, WorkTicketTableRow} from "@/ducks/work-ticket/types";
 import {fields} from "@/components/work-ticket-list/WorkTicketListFields";
 import WorkTicketListActionBar from "@/components/work-ticket-list/WorkTicketListActionBar";
 import {selectWorkTicketNo} from "@/ducks/work-ticket/currentWorkTicketSlice";
-import {SortProps, WorkTicketWorkStatusItem} from "chums-types";
+import type {SortProps, WorkTicketWorkStatusItem} from "chums-types";
 
 const WorkTicketTable = SortableTable<WorkTicketTableRow>
 

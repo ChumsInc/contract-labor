@@ -1,4 +1,3 @@
-import React from 'react';
 import {useAppDispatch, useAppSelector} from "@/app/configureStore";
 import {selectWorkTicketHeader, selectWorkTicketSteps} from "@/ducks/work-ticket/currentWorkTicketSlice";
 import {recalculateIssueDetail, selectCurrentIssueHeader} from "@/ducks/issue-entry/issueEntrySlice";

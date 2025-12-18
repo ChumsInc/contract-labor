@@ -1,4 +1,3 @@
-import React from 'react';
 import EntryContent from "./EntryContent";
 import HistoryContent from "@/components/issue-history/HistoryContent";
 import VendorsContent from "./VendorsContent";

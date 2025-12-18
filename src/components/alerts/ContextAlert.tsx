@@ -1,7 +1,5 @@
-import React from 'react';
-import {AlertProps, Badge} from "react-bootstrap";
+import {type AlertProps, Badge} from "react-bootstrap";
 import Alert from "react-bootstrap/Alert";
-import {useAppDispatch} from "@/app/configureStore";
 
 export interface ContextAlertProps extends AlertProps {
     context?: string;
@@ -10,11 +8,6 @@ export interface ContextAlertProps extends AlertProps {
 }
 
 export default function ContextAlert({context, count, message, variant, children, ...props}: ContextAlertProps) {
-    const dispatch = useAppDispatch();
-
-    const onDismiss = () => {
-
-    }
     return (
         <Alert variant={variant} {...props}>
             {context && <Alert.Heading>

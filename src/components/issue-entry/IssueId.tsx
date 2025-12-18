@@ -1,4 +1,4 @@
-import React, {useId} from 'react';
+import {useId} from 'react';
 import {selectCurrentIssueHeader} from "@/ducks/issue-entry/issueEntrySlice";
 import {useAppSelector} from "@/app/configureStore";
 

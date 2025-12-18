@@ -1,6 +1,6 @@
-import {createEntityAdapter, createSelector, createSlice, PayloadAction} from "@reduxjs/toolkit";
-import {WorkTicketWorkStatusItem} from "chums-types";
-import {WorkTicketSortProps, WorkTicketTableRow} from "@/ducks/work-ticket/types";
+import {createEntityAdapter, createSelector, createSlice, type PayloadAction} from "@reduxjs/toolkit";
+import type {WorkTicketWorkStatusItem} from "chums-types";
+import type {WorkTicketSortProps, WorkTicketTableRow} from "@/ducks/work-ticket/types";
 import {wtStatusSorter} from "@/ducks/work-ticket/utils";
 import {loadWorkTicketStatusList, setWorkTicketStatus} from "@/ducks/work-ticket/actions";
 import {dismissAlert} from "@chumsinc/alert-list";

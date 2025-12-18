@@ -3,3 +3,4 @@
 /public/js
 /public/*/.sass-cache
 /package-lock.json
+/dist

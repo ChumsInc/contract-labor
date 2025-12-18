@@ -1,10 +1,10 @@
-import {SortableTableField} from "@chumsinc/sortable-tables";
-import {CLIssue} from "chums-types";
+import type {DataTableField} from "@chumsinc/sortable-tables";
+import type {CLIssue} from "chums-types";
 import {friendlyDate} from "@/utils/dates";
 import numeral from "numeral";
 import IssueLink from "@/components/IssueLink";
 
-export const fields: SortableTableField<CLIssue>[] = [
+export const fields: DataTableField<CLIssue>[] = [
     {field: 'id', title: 'ID', sortable: true, render: (row) => <IssueLink issueId={row.id} vendorNo={row.VendorNo} />},
     {field: 'VendorNo', title: 'Vendor', sortable: true},
     {field: 'WarehouseCode', title: 'Whs', sortable: true},

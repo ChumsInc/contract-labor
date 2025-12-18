@@ -1,6 +1,6 @@
 import {createEntityAdapter, createSlice} from "@reduxjs/toolkit";
 import {loadWorkTicketStatusGroups} from "@/ducks/work-ticket/actions";
-import {WorkTicketGroup} from "chums-types/src/production/work-ticket-status";
+import type {WorkTicketGroup} from "chums-types";
 
 const adapter = createEntityAdapter<WorkTicketGroup, number>({
     selectId: (arg) => arg.id,

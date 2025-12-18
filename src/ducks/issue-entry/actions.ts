@@ -1,8 +1,8 @@
 import {createAction, createAsyncThunk} from "@reduxjs/toolkit";
-import {CLIssue, CLIssueDetail, CLIssueEntry, CLIssueResponse} from "chums-types";
-import {RootState} from "@/app/configureStore";
+import type {CLIssue, CLIssueDetail, CLIssueEntry, CLIssueResponse} from "chums-types";
+import {type RootState} from "@/app/configureStore";
 import {selectCurrentIssueDetail, selectCurrentIssueHeader, selectCurrentIssueStatus} from "./issueEntrySlice";
-import {deleteCLIssue, deleteCLReceipt, fetchCLIssue, postCLIssue, postReceiveCLIssue} from "./api";
+import {deleteCLIssue, deleteCLReceipt, fetchCLIssue, fetchMaxDueDays, postCLIssue, postReceiveCLIssue} from "./api";
 import dayjs from "dayjs";
 import {isCLIssue} from "@/utils/issue";
 import Decimal from "decimal.js";
@@ -26,7 +26,7 @@ export const loadCLIssueEntry = createAsyncThunk<CLIssueResponse | null, CLIssue
         return await fetchCLIssue(arg.id!)
     },
     {
-        condition: (arg, {getState}) => {
+        condition: (_, {getState}) => {
             const state = getState() as RootState;
             return selectCurrentIssueStatus(state) === 'idle';
         }
@@ -109,5 +109,12 @@ export const removeCLReceipt = createAsyncThunk<CLIssueResponse, number | string
             const state = getState() as RootState;
             return !!arg && selectCurrentIssueStatus(state) === 'idle';
         }
+    }
+)
+
+export const getMaxDueDays = createAsyncThunk<number, void, {state:RootState}>(
+    'issueEntry/getMaxDueDays',
+    async () => {
+        return fetchMaxDueDays();
     }
 )

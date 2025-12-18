@@ -1,4 +1,4 @@
-import React, {FormEvent, useCallback, useEffect, useState} from 'react';
+import {type FormEvent, useCallback, useEffect, useState} from 'react';
 import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
 import MinDateInput from "@/components/issue-history/MinDateInput";
@@ -15,7 +15,7 @@ import {
     selectVendorNo,
     selectWarehouseCode
 } from "@/ducks/issue-history";
-import {CLIssueSearchOptions} from "chums-types";
+import type {CLIssueSearchOptions} from "chums-types";
 import IssueHistoryVendor from "@/components/issue-history/IssueHistoryVendor";
 import IssueHistoryItem from "@/components/issue-history/IssueHistoryItem";
 import DateTypeSelect from "@/components/issue-history/DateTypeSelect";

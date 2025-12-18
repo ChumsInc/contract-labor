@@ -1,10 +1,10 @@
-import React, {InputHTMLAttributes, useId} from 'react';
+import {type InputHTMLAttributes, useId} from 'react';
 import {useAppDispatch, useAppSelector} from "@/app/configureStore";
 import {selectCurrentIssueHeader, setEntryTemplate, updateCurrentEntry} from "@/ducks/issue-entry/issueEntrySlice";
 import IssueTemplateLookup from "@/components/issue-entry/IssueTemplateLookup";
-import {CLIssueEntry, WorkTemplate} from "chums-types";
+import type {CLIssueEntry, WorkTemplate} from "chums-types";
 import InputGroup from "react-bootstrap/InputGroup";
-import FormControl, {FormControlProps} from "react-bootstrap/FormControl";
+import FormControl, {type FormControlProps} from "react-bootstrap/FormControl";
 
 export interface IssueTemplateProps extends InputHTMLAttributes<HTMLInputElement> {
     inputProps?: Omit<FormControlProps, 'value' | 'onChange'>;

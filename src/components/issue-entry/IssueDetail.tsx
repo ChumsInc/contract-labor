@@ -1,4 +1,4 @@
-import React, {ChangeEvent, useEffect, useId, useState} from 'react';
+import {type ChangeEvent, useEffect, useId, useState} from 'react';
 import {useAppDispatch, useAppSelector} from "@/app/configureStore";
 import {
     selectCurrentIssueDetail,
@@ -9,7 +9,7 @@ import {
 import {isCLIssue, issueDetailKey} from "@/utils/issue";
 import numeral from "numeral";
 import dayjs from "dayjs";
-import {CLIssueEntryDetail} from "chums-types";
+import type {CLIssueEntryDetail} from "chums-types";
 import IssueQuantityInput from "@/components/issue-entry/IssueQuantityInput";
 import {activityIssueCost, calcCostIssued} from "@/ducks/issue-entry/utils";
 

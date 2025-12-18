@@ -1,5 +1,5 @@
-import React, {ChangeEvent, useEffect, useId} from 'react';
-import FormControl, {FormControlProps} from "react-bootstrap/FormControl";
+import {type ChangeEvent, useEffect, useId} from 'react';
+import FormControl, {type FormControlProps} from "react-bootstrap/FormControl";
 import InputGroup from "react-bootstrap/InputGroup";
 import {useAppDispatch, useAppSelector} from "@/app/configureStore";
 import {selectItemCode, setItemCode} from "@/ducks/issue-history";

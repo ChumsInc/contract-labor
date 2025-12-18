@@ -1,6 +1,6 @@
-import {SortProps} from "@chumsinc/sortable-tables";
+import type {SortProps} from "@chumsinc/sortable-tables";
 import Decimal from "decimal.js";
-import {CLIssue} from "chums-types";
+import type {CLIssue} from "chums-types";
 
 export const itemWarehouseKey = (issue: CLIssue) => `${issue.WarehouseCode}/${issue.ItemCode}`;
 

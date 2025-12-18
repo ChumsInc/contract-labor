@@ -1,4 +1,4 @@
-import {CLIssue, CLIssueSearchParams} from "chums-types";
+import type {CLIssue, CLIssueSearchParams} from "chums-types";
 import {isSearchById, isSearchByWorkTicket} from "@/utils/issue";
 import {fetchJSON} from "@chumsinc/ui-utils";
 

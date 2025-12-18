@@ -1,10 +1,10 @@
-import React, {ChangeEvent, FormEvent, useId} from 'react';
+import {type ChangeEvent, type FormEvent, useId} from 'react';
 import {useAppDispatch, useAppSelector} from "@/app/configureStore";
 import {saveVendor} from "./actions";
 import Alert from "react-bootstrap/Alert";
 import {Form, FormText, Stack} from "react-bootstrap";
 import FormCheck from "react-bootstrap/FormCheck";
-import {CLVendor} from "chums-types";
+import type {CLVendor} from "chums-types";
 import {createNewVendor, updateVendor, selectCurrentVendor} from "@/ducks/vendors/index";
 import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";

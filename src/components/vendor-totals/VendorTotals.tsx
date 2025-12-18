@@ -1,4 +1,4 @@
-import React, {useEffect} from 'react';
+import {useEffect, useState} from 'react';
 import {useAppDispatch, useAppSelector} from "@/app/configureStore";
 import {selectSortedVendorTotals} from "@/ducks/vendor-totals/vendorTotalsSlice";
 import Button from "react-bootstrap/Button";
@@ -9,7 +9,7 @@ import {loadVendorTotals} from "@/ducks/vendor-totals/actions";
 export default function VendorTotals() {
     const dispatch = useAppDispatch();
     const list = useAppSelector(selectSortedVendorTotals);
-    const [show, setShow] = React.useState(false);
+    const [show, setShow] = useState(false);
 
     useEffect(() => {
         dispatch(loadVendorTotals());

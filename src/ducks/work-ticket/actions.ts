@@ -1,13 +1,13 @@
 import {createAsyncThunk} from "@reduxjs/toolkit";
-import {WorkTicketResponse, WorkTicketWorkStatusItem} from "chums-types";
+import type {WorkTicketResponse, WorkTicketWorkStatusItem} from "chums-types";
 import {fetchWorkTicket, fetchWorkTicketGroups, fetchWorkTickets, postWorkTicketStatus} from "./api";
 
-import {RootState} from "@/app/configureStore";
+import {type RootState} from "@/app/configureStore";
 import {selectWorkTicketStatus} from "@/ducks/work-ticket/currentWorkTicketSlice";
 import {selectWTListStatus} from "@/ducks/work-ticket/workTicketListSlice";
 import {selectStatusGroupsLoading} from "@/ducks/work-ticket/statusGroupsSlice";
-import {WorkTicketGroup} from "chums-types";
-import {PostWorkTicketStatusProps} from "@/src/types";
+import type {WorkTicketGroup} from "chums-types";
+import type {PostWorkTicketStatusProps} from "@/src/types";
 
 export const setCurrentWorkTicket = createAsyncThunk<WorkTicketResponse | null, string>(
     'work-ticket/load',
@@ -56,7 +56,7 @@ export const setWorkTicketStatus = createAsyncThunk<WorkTicketWorkStatusItem | n
         return await postWorkTicketStatus(arg);
     },
     {
-        condition: (arg, {getState}) => {
+        condition: (_, {getState}) => {
             const state = getState() as RootState;
             return selectWTListStatus(state) === 'idle';
         }

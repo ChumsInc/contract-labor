@@ -1,8 +1,8 @@
 import {createAsyncThunk} from "@reduxjs/toolkit";
 import {fetchVendorTotals} from "./api";
-import {RootState} from "@/app/configureStore";
+import {type RootState} from "@/app/configureStore";
 import {selectVendorTotalsStatus} from "./vendorTotalsSlice";
-import {CLVendorWeekTotal} from "chums-types";
+import type {CLVendorWeekTotal} from "chums-types";
 import {selectVendorsStatus} from "@/ducks/vendors";
 
 export const loadVendorTotals = createAsyncThunk<CLVendorWeekTotal[], void, { state: RootState }>(
@@ -10,7 +10,7 @@ export const loadVendorTotals = createAsyncThunk<CLVendorWeekTotal[], void, { st
     async () => {
         return await fetchVendorTotals();
     }, {
-        condition: (arg, {getState}) => {
+        condition: (_, {getState}) => {
             const state = getState();
             return selectVendorsStatus(state) === 'idle' && selectVendorTotalsStatus(state) === 'idle';
         }

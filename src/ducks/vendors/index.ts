@@ -1,5 +1,5 @@
-import {CLVendor, Editable, SortProps} from "chums-types";
-import {createEntityAdapter, createSelector, createSlice, PayloadAction} from "@reduxjs/toolkit";
+import type {CLVendor, Editable, SortProps} from "chums-types";
+import {createEntityAdapter, createSelector, createSlice, type PayloadAction} from "@reduxjs/toolkit";
 import {loadVendors, saveVendor} from "./actions";
 import {emptyVendor, sortVendors} from "./utils";
 import {dismissAlert} from "@chumsinc/alert-list";

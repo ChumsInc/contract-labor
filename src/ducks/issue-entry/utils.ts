@@ -1,4 +1,4 @@
-import {CLIssueDetail, CLIssueEntryDetail, SortProps, WorkTemplateStep, WorkTicketStep} from "chums-types";
+import type {CLIssueDetail, CLIssueEntryDetail, SortProps, WorkTemplateStep, WorkTicketStep} from "chums-types";
 import Decimal from "decimal.js";
 import {stepRate} from "@/ducks/templates/utils";
 import {emptyCLEntryDetail} from "@/ducks/issue-entry/issueEntrySlice";
@@ -100,7 +100,7 @@ export const calcCostIssued = (rows: CLIssueEntryDetail[]): string => {
         .toString();
 }
 
-export const calcCostReceived = (rows: CLIssueDetail[], fixes:number|string): string => {
+export const calcCostReceived = (rows: CLIssueDetail[], fixes: number | string): string => {
     return rows
         .reduce(
             (pv, row) => new Decimal(activityReceiptCost(row)).add(pv),

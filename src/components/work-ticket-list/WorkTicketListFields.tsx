@@ -1,11 +1,10 @@
-import React from 'react';
-import {SortableTableField} from "@chumsinc/sortable-tables";
-import {WorkTicketTableRow} from "@/ducks/work-ticket/types";
+import type {DataTableField} from "@chumsinc/sortable-tables";
+import type {WorkTicketTableRow} from "@/ducks/work-ticket/types";
 import {friendlyDate} from "@/utils/dates";
 import WorkTicketStatusBadge from "@/components/work-ticket-list/WorkTicketStatusBadge";
 import numeral from "numeral";
 
-export const fields: SortableTableField<WorkTicketTableRow>[] = [
+export const fields: DataTableField<WorkTicketTableRow>[] = [
     {field: 'WorkTicketNo', title: 'W/T', sortable: true, render: (row) => row.WorkTicketNo.replace(/^0+/, '')},
     {field: 'ProductionDueDate', title: 'Due', sortable: true, render: (row) => friendlyDate(row.ProductionDueDate)},
     {field: 'ParentWarehouseCode', title: 'Whse', sortable: true},

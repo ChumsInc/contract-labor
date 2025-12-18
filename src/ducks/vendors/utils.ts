@@ -1,4 +1,4 @@
-import {CLVendor, SortProps} from "chums-types";
+import type {CLVendor, SortProps} from "chums-types";
 
 export const defaultVendorSort: SortProps<CLVendor> = {field: 'VendorNo', ascending: true};
 

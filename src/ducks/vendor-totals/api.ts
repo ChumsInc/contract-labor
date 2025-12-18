@@ -1,4 +1,4 @@
-import {CLVendorWeekTotal} from "chums-types";
+import type {CLVendorWeekTotal} from "chums-types";
 import {fetchJSON} from "@chumsinc/ui-utils";
 
 

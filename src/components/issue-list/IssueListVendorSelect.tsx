@@ -1,4 +1,4 @@
-import React from 'react';
+import {type ChangeEvent} from 'react';
 import {useAppSelector} from "@/app/configureStore";
 import {selectFilterVendorNo} from "@/ducks/issue-list/issueListSlice";
 import VendorSelect from "@/components/issue-entry/VendorSelect";
@@ -9,7 +9,7 @@ export default function IssueListVendorSelect() {
     const vendorNo = useAppSelector(selectFilterVendorNo);
     const navigate = useNavigate();
 
-    const onChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    const onChange = (e: ChangeEvent<HTMLSelectElement>) => {
         navigate(generatePath('/entry/:vendor', {vendor: e.currentTarget.value ?? ''}));
     }
 

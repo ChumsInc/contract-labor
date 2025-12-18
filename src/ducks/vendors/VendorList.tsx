@@ -1,7 +1,7 @@
-import React, {useEffect, useState} from 'react';
+import {useEffect, useState} from 'react';
 import {useAppDispatch, useAppSelector} from "@/app/configureStore";
 import {selectShowInactive, selectSortedVendorList, selectVendorSort, selectVendorsStatus} from "./index";
-import {SortableTable, SortableTableField, SortProps, TablePagination} from "@chumsinc/sortable-tables";
+import {SortableTable, type DataTableField, type SortProps, TablePagination} from "@chumsinc/sortable-tables";
 import ShowInactiveVendors from "./ShowInactiveVendors";
 import classNames from "classnames";
 import FormCheck from "react-bootstrap/FormCheck";
@@ -9,11 +9,11 @@ import {Spinner} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
 import Button from "react-bootstrap/Button";
-import {CLVendor} from "chums-types";
+import type {CLVendor} from "chums-types";
 import {setCurrentVendor, setVendorsSort} from "@/ducks/vendors/index";
 import {loadVendors} from "@/ducks/vendors/actions";
 
-const fields: SortableTableField<CLVendor>[] = [
+const fields: DataTableField<CLVendor>[] = [
     {field: 'VendorNo', title: 'Vendor No', sortable: true},
     {
         field: 'VendorNameOverride',

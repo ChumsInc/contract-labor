@@ -1,4 +1,3 @@
-import React from 'react';
 import VendorList from "../ducks/vendors/VendorList";
 import VendorEditor from "../ducks/vendors/VendorEditor";
 

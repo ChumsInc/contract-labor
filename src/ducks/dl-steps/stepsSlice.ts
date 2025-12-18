@@ -1,5 +1,5 @@
 import {createEntityAdapter, createSlice} from "@reduxjs/toolkit";
-import {DLStep} from "chums-types";
+import type {DLStep} from "chums-types";
 import {loadCLSteps} from "@/ducks/dl-steps/actions";
 
 const stepsAdapter = createEntityAdapter<DLStep, number>({

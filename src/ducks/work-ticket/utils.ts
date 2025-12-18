@@ -1,5 +1,5 @@
-import {SortProps} from "@chumsinc/sortable-tables";
-import {WorkTicketStatusEntry, WorkTicketStatusGroup, WorkTicketWorkStatusItem} from "chums-types";
+import type {SortProps} from "@chumsinc/sortable-tables";
+import type {WorkTicketStatusEntry, WorkTicketStatusGroup, WorkTicketWorkStatusItem} from "chums-types";
 import Decimal from "decimal.js";
 
 const wtStatusEntrySorter = (a: WorkTicketStatusEntry | undefined, b: WorkTicketStatusEntry | undefined) => {

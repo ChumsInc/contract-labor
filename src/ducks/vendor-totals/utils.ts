@@ -1,6 +1,6 @@
-import {SortProps} from "@chumsinc/sortable-tables";
+import type {SortProps} from "@chumsinc/sortable-tables";
 import Decimal from "decimal.js";
-import {CLVendorWeekTotal} from "chums-types";
+import type {CLVendorWeekTotal} from "chums-types";
 
 
 export const sortVendorTotals = ({

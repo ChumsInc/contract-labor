@@ -1,4 +1,4 @@
-import React, {FormEvent} from 'react';
+import {type FormEvent} from 'react';
 import {useAppDispatch, useAppSelector} from "@/app/configureStore";
 import {Form, ProgressBar, Stack} from "react-bootstrap";
 import Row from "react-bootstrap/Row";
@@ -19,7 +19,7 @@ import Button from "react-bootstrap/Button";
 import {receiveCLIssue, removeCLReceipt} from "@/ducks/issue-entry/actions";
 import dayjs from "dayjs";
 import {setWorkTicketStatus} from "@/ducks/work-ticket/actions";
-import {CLIssueResponse} from "chums-types";
+import type {CLIssueResponse} from "chums-types";
 import {generatePath, useNavigate, useParams} from "react-router";
 
 export default function CLReceiptForm() {

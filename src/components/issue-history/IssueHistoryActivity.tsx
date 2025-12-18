@@ -1,5 +1,5 @@
-import React, {ChangeEvent, useEffect, useId} from 'react';
-import FormControl, {FormControlProps} from "react-bootstrap/FormControl";
+import {type ChangeEvent, useEffect, useId} from 'react';
+import FormControl, {type FormControlProps} from "react-bootstrap/FormControl";
 import {useAppDispatch, useAppSelector} from "@/app/configureStore";
 import {selectActivityCode, setActivityCode} from "@/ducks/issue-history";
 import {useDebounceValue} from "usehooks-ts";

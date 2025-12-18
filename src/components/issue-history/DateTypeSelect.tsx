@@ -1,8 +1,8 @@
-import React, {ChangeEvent, useId} from 'react';
-import FormSelect, {FormSelectProps} from "react-bootstrap/FormSelect";
+import {type ChangeEvent, useId} from 'react';
+import FormSelect, {type FormSelectProps} from "react-bootstrap/FormSelect";
 import {useAppDispatch, useAppSelector} from "@/app/configureStore";
 import {selectDateType, setDateType} from "@/ducks/issue-history";
-import {IssueDateType} from "chums-types";
+import type {IssueDateType} from "chums-types";
 import InputGroup from "react-bootstrap/InputGroup";
 
 export type DateTypeSelectProps = Omit<FormSelectProps, 'value'|'onChange'>;

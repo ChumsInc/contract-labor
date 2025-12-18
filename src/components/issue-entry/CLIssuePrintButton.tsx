@@ -1,9 +1,9 @@
-import React, {useCallback, useEffect, useRef, useState} from 'react';
+import {useCallback, useEffect, useRef, useState} from 'react';
 import {useAppSelector} from "@/app/configureStore";
 import {selectCurrentIssueDetail, selectCurrentIssueHeader} from "@/ducks/issue-entry/issueEntrySlice";
 import Button from "react-bootstrap/Button";
 import styled from "@emotion/styled";
-import {CLIssue, CLIssueEntry} from "chums-types";
+import type {CLIssue, CLIssueEntry} from "chums-types";
 
 const HiddenFrame = styled.iframe`
     position: fixed;

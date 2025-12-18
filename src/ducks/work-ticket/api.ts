@@ -1,6 +1,6 @@
-import {WorkTicketGroup, WorkTicketResponse, WorkTicketWorkStatusItem} from "chums-types";
+import type {WorkTicketGroup, WorkTicketResponse, WorkTicketWorkStatusItem} from "chums-types";
 import {fetchJSON} from "@chumsinc/ui-utils";
-import {PostWorkTicketStatusProps} from "@/src/types";
+import type {PostWorkTicketStatusProps} from "@/src/types";
 
 export async function fetchWorkTicket(arg: string): Promise<WorkTicketResponse | null> {
     try {

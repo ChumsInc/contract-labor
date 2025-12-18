@@ -1,4 +1,4 @@
-import React, {ChangeEvent, useEffect, useId} from 'react';
+import React, {type ChangeEvent, useEffect, useId} from 'react';
 import {useAppDispatch, useAppSelector} from "@/app/configureStore";
 import classNames from "classnames";
 import {
@@ -10,9 +10,9 @@ import {
 import {setCurrentWorkTicket, setWorkTicketStatus} from "@/ducks/work-ticket/actions";
 import {selectWorkTicketHeader, selectWorkTicketStatus} from "@/ducks/work-ticket/currentWorkTicketSlice";
 import {friendlyDate} from "@/utils/dates";
-import {WorkTicketHeader, WorkTicketResponse} from "chums-types";
+import type {WorkTicketHeader, WorkTicketResponse} from "chums-types";
 import Alert from "react-bootstrap/Alert";
-import FormControl, {FormControlProps} from "react-bootstrap/FormControl";
+import FormControl, {type FormControlProps} from "react-bootstrap/FormControl";
 import InputGroup from "react-bootstrap/InputGroup";
 import Button from "react-bootstrap/Button";
 import Row from "react-bootstrap/Row";

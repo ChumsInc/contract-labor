@@ -1,4 +1,4 @@
-import React, {ChangeEvent, useEffect, useId, useRef} from 'react';
+import {type ChangeEvent, useEffect, useId, useRef, useState} from 'react';
 import {useAppSelector} from "@/app/configureStore";
 import Button from "react-bootstrap/Button";
 import styled from "@emotion/styled";
@@ -22,8 +22,8 @@ export default function CLIssueListPrintButton() {
     const list = useAppSelector(selectFilteredIssueList);
     const vendorNo = useAppSelector(selectFilterVendorNo);
     const ref = useRef<HTMLIFrameElement>(null);
-    const [issueDate, setIssueDate] = React.useState<string | null>(dayjs().format('YYYY-MM-DD'));
-    const [url, setUrl] = React.useState<string | null>(null);
+    const [issueDate, setIssueDate] = useState<string | null>(dayjs().format('YYYY-MM-DD'));
+    const [url, setUrl] = useState<string | null>(null);
     const id = useId();
 
     useEffect(() => {

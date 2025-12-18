@@ -1,4 +1,4 @@
-import {WorkTemplate} from "chums-types";
+import type {WorkTemplate} from "chums-types";
 import {createEntityAdapter, createSelector, createSlice} from "@reduxjs/toolkit";
 import {loadTemplate, loadTemplates} from "./actions";
 import {isStepsList, workTemplateSorter} from "./utils";

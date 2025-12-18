@@ -1,4 +1,4 @@
-import {WorkTemplate, WorkTemplateStep} from "chums-types";
+import type {WorkTemplate, WorkTemplateStep} from "chums-types";
 import Decimal from "decimal.js";
 
 export const workTemplateSorter = (a:WorkTemplate, b:WorkTemplate) => a.TemplateNo > b.TemplateNo ? 1 : -1;

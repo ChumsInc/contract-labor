@@ -1,5 +1,4 @@
-import React from 'react';
-import {CLVendorWeekTotal} from "chums-types";
+import type {CLVendorWeekTotal} from "chums-types";
 import classNames from "classnames";
 import numeral from "numeral";
 import {Table} from "react-bootstrap";

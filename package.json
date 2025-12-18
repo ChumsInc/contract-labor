@@ -11,7 +11,6 @@
     "@mui/icons-material": "^7.0.2",
     "@mui/material": "^7.0.2",
     "@reduxjs/toolkit": "^2.0.1",
-    "@vitejs/plugin-react": "^4.3.4",
     "chums-types": "github:ChumsInc/chums-types",
     "classnames": "^2.3.2",
     "dayjs": "^1.11.10",
@@ -24,13 +23,13 @@
     "react-redux": "^9.0.4",
     "react-router": "^7.5.0",
     "redux": "^5.0.0",
-    "usehooks-ts": "^3.1.1",
-    "vite": "^7.0.0"
+    "usehooks-ts": "^3.1.1"
   },
   "scripts": {
     "dev": "vite",
-    "start": "webpack serve --config webpack.dev.mjs --progress",
-    "build": "webpack --config webpack.prod.mjs --progress",
+    "build": "tsc -b && vite build",
+    "lint": "eslint .",
+    "preview": "vite preview",
     "version": "auto-changelog -p && git add CHANGELOG.md"
   },
   "browserslist": {
@@ -46,33 +45,23 @@
     ]
   },
   "devDependencies": {
-    "@babel/cli": "^7.23.0",
-    "@babel/core": "^7.23.0",
-    "@babel/preset-env": "^7.22.20",
-    "@babel/preset-react": "^7.22.15",
-    "@babel/preset-typescript": "^7.23.0",
-    "@types/node": "^24.0.4",
+    "@eslint/js": "^9.39.2",
+    "@types/node": "^25.0.3",
     "@types/numeral": "^2.0.3",
     "@types/react": "^19.0.11",
     "@types/react-dom": "^19.0.4",
     "@types/styled-components": "^5.1.34",
+    "@vitejs/plugin-react": "^5.1.2",
     "auto-changelog": "^2.4.0",
-    "babel-loader": "^10.0.0",
     "bootstrap": "^5.3.2",
     "bootstrap-icons": "^1.11.1",
-    "clean-webpack-plugin": "^4.0.0",
-    "css-loader": "^7.1.2",
-    "sass-loader": "^16.0.0",
-    "style-loader": "^4.0.0",
-    "terser-webpack-plugin": "^5.3.9",
-    "ts-loader": "^9.4.4",
+    "eslint": "^9.39.2",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.4.26",
+    "globals": "^16.5.0",
     "typescript": "^5.2.2",
-    "webpack": "^5.88.2",
-    "webpack-bundle-analyzer": "^4.9.1",
-    "webpack-cli": "^6.0.1",
-    "webpack-dev-server": "^5.0.4",
-    "webpack-manifest-plugin": "^5.0.0",
-    "webpack-merge": "^6.0.1"
+    "typescript-eslint": "^8.50.0",
+    "vite": "^7.0.0"
   },
   "auto-changelog": {
     "template": "changelog-template.hbs",

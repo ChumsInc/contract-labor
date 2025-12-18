@@ -1,11 +1,21 @@
-import {Editable} from "chums-types/src/generics";
+import type {
+    CLIssue,
+    CLIssueDetail,
+    CLIssueEntry,
+    CLIssueEntryDetail,
+    Editable,
+    SortProps,
+    WorkTemplate,
+    WorkTicketResponse,
+    WorkTicketStep
+} from "chums-types";
 import {
-    CaseReducer,
+    type CaseReducer,
     createEntityAdapter,
     createSelector,
     createSlice,
-    EntityState,
-    PayloadAction
+    type EntityState,
+    type PayloadAction
 } from "@reduxjs/toolkit";
 import {
     loadCLIssueEntry,
@@ -19,15 +29,6 @@ import {setCurrentWorkTicket} from "../work-ticket/actions";
 import Decimal from "decimal.js";
 import {calcCostIssued, detailRowsFromSteps, issueDetailKey, issueDetailSorter, newIssueDetailRow} from "./utils";
 import dayjs from "dayjs";
-import {
-    CLIssue,
-    CLIssueDetail,
-    CLIssueEntry,
-    CLIssueEntryDetail,
-    SortProps,
-    WorkTemplate, WorkTicketResponse,
-    WorkTicketStep
-} from "chums-types";
 import {dismissAlert} from "@chumsinc/alert-list";
 import {filterVendorNo} from "@/ducks/issue-list/issueListSlice";
 import {isCLIssue} from "@/utils/issue";
@@ -45,6 +46,7 @@ export interface IssueEntryState {
     vendorNo: string;
     header: (CLIssueEntry | CLIssue) & Editable;
     status: 'loading' | 'saving' | 'deleting' | 'idle' | 'rejected';
+    maxDueDays: number;
 }
 
 export const defaultDetailSort: SortProps<CLIssueEntryDetail> = {field: 'StepNo', ascending: true};
@@ -99,6 +101,7 @@ export const initialState = (): IssueEntryState => ({
         ...newCLEntry(),
     },
     status: 'idle',
+    maxDueDays: 14,
 })
 
 const updateHeaderCosts: CaseReducer<IssueEntryState & EntityState<CLIssueEntryDetail & Editable, string>> = (state) => {
@@ -168,7 +171,7 @@ const issueEntrySlice = createSlice({
             state.header = {...state.header, ...action.payload, changed: true};
             updateHeaderCosts(state, action);
         },
-        replaceWorkTicket: (state, action:PayloadAction<WorkTicketResponse>) => {
+        replaceWorkTicket: (state, action: PayloadAction<WorkTicketResponse>) => {
             if (action.payload?.header && ['O', 'R'].includes(action.payload.header.WorkTicketStatus)) {
                 const {
                     WorkTicketNo,
@@ -194,7 +197,7 @@ const issueEntrySlice = createSlice({
                 updateHeaderCosts(state, action);
             }
         },
-        recalculateIssueDetail: (state, action:PayloadAction<WorkTicketStep[]>) => {
+        recalculateIssueDetail: (state, action: PayloadAction<WorkTicketStep[]>) => {
             const detail = action.payload.filter(row => row.WorkCenter === 'CON')
                 .map((row) => newIssueDetailRow(row, state.header.QuantityIssued))
             issueDetailAdapter.setAll(state, detail);

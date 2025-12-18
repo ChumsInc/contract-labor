@@ -1,5 +1,5 @@
 import {createEntityAdapter, createSlice} from "@reduxjs/toolkit";
-import {WorkTicketHeader, WorkTicketStep} from "chums-types";
+import type {WorkTicketHeader, WorkTicketStep} from "chums-types";
 import {loadCLIssueEntry} from "@/ducks/issue-entry/actions";
 import {setCurrentWorkTicket} from "@/ducks/work-ticket/actions";
 

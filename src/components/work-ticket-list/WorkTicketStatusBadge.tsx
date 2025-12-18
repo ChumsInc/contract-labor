@@ -1,7 +1,6 @@
-import React from 'react';
-import {WorkTicketStatusEntry} from "chums-types";
+import type {WorkTicketStatusEntry} from "chums-types";
 import Badge from "react-bootstrap/Badge";
-import {Color, Variant} from "react-bootstrap/types";
+import type {Color, Variant} from "react-bootstrap/types";
 
 export interface WorkTicketStatusBadgeProps {
     text: string;

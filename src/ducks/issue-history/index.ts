@@ -1,5 +1,5 @@
-import {CLIssue, IssueDateType, SortProps} from "chums-types";
-import {createEntityAdapter, createSelector, createSlice, PayloadAction} from "@reduxjs/toolkit";
+import type {CLIssue, IssueDateType, SortProps} from "chums-types";
+import {createEntityAdapter, createSelector, createSlice, type PayloadAction} from "@reduxjs/toolkit";
 import {LocalStore} from "@chumsinc/ui-utils";
 import {historySort} from "@/utils/storageKeys";
 import {loadHistory} from "@/ducks/issue-history/actions";

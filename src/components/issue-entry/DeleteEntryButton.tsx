@@ -1,6 +1,6 @@
-import React, {useEffect, useId, useState} from 'react';
+import {useEffect, useId, useState} from 'react';
 import {useAppDispatch, useAppSelector} from "@/app/configureStore";
-import {newCLEntry, selectCurrentIssueHeader, setNewEntry} from "@/ducks/issue-entry/issueEntrySlice";
+import {selectCurrentIssueHeader} from "@/ducks/issue-entry/issueEntrySlice";
 import {isCLIssue} from "@/utils/issue";
 import dayjs from "dayjs";
 import Modal from "react-bootstrap/Modal";
@@ -17,7 +17,7 @@ const DeleteEntryButton = () => {
     const [show, setShow] = useState(false);
     const [canDelete, setCanDelete] = useState(isCLIssue(current) || (isCLIssue(current) && !dayjs(current.DateReceived).isValid()))
     const dialogContentTextId = useId();
-    const params = useParams<'vendor'|'id'>();
+    const params = useParams<'vendor' | 'id'>();
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -53,7 +53,7 @@ const DeleteEntryButton = () => {
                     </Modal.Title>
                 </Modal.Header>
                 <Modal.Body>
-                    <Row  className="g-3">
+                    <Row className="g-3">
                         <Col xs="auto">
                             <Button onClick={handleClose} autoFocus variant="secondary">No</Button>
                         </Col>

@@ -1,14 +1,13 @@
-import React from 'react';
 import {useSelector} from "react-redux";
 import {useAppDispatch} from "@/app/configureStore";
 import ContextAlert from "./ContextAlert";
-import {dismissAlert, selectAllAlerts, StyledErrorAlert} from "@chumsinc/alert-list";
+import {dismissAlert, selectAllAlerts, type ErrorAlert} from "@chumsinc/alert-list";
 
 const AlertList = () => {
     const dispatch = useAppDispatch();
     const list = useSelector(selectAllAlerts);
 
-    const dismissHandler = (alert:StyledErrorAlert) => {
+    const dismissHandler = (alert:ErrorAlert) => {
         dispatch(dismissAlert(alert));
     }
     return (

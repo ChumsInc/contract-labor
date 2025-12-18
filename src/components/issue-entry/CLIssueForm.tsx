@@ -1,4 +1,4 @@
-import React, {ChangeEvent, FormEvent} from 'react';
+import React, {type ChangeEvent, type FormEvent} from 'react';
 import {useAppDispatch, useAppSelector} from "@/app/configureStore";
 import {
     selectCurrentIssueDetail,
@@ -8,7 +8,7 @@ import {
 } from "@/ducks/issue-entry/issueEntrySlice";
 import VendorSelect from "./VendorSelect";
 import IssueId from "./IssueId";
-import {CLIssueEntry, CLIssueEntryDetail, CLIssueResponse} from "chums-types";
+import type {CLIssueEntry, CLIssueEntryDetail, CLIssueResponse} from "chums-types";
 import IssueWorkTicket from "./IssueWorkTicket";
 import WorkTicketAssignedAlert from "@/ducks/work-ticket/WorkTicketAssignedAlert";
 import dayjs from "dayjs";
@@ -31,7 +31,6 @@ import AdditionalCLSteps from "@/components/issue-entry/AdditionalCLSteps";
 import DeleteEntryButton from "@/components/issue-entry/DeleteEntryButton";
 import RecalculateIssueStepsButton from "@/components/issue-entry/RecalculateIssueStepsButton";
 import Button from "react-bootstrap/Button";
-import {useNavigate, useParams} from "react-router";
 
 dayjs.extend(utc);
 
@@ -104,7 +103,7 @@ const CLIssueForm = () => {
                 </Col>
                 <Col xs={12} md={6}>
                     <IssueDetail/>
-                    <RecalculateIssueStepsButton />
+                    <RecalculateIssueStepsButton/>
                 </Col>
             </Row>
 

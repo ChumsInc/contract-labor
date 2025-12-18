@@ -1,5 +1,5 @@
-import React, {HTMLAttributes, useEffect, useState} from 'react';
-import {WorkTemplate} from "chums-types";
+import {type HTMLAttributes, useEffect, useState} from 'react';
+import type {WorkTemplate} from "chums-types";
 import {useAppDispatch, useAppSelector} from "@/app/configureStore";
 import {selectCurrentTemplate, selectTemplatesList, setCurrentTemplate} from "@/ducks/templates/templatesSlice";
 import {Autocomplete, createFilterOptions} from "@mui/material";
@@ -25,7 +25,6 @@ export default function IssueTemplateLookup({
                                                 templateNo,
                                                 onChange,
                                                 onSelectTemplate,
-                                                inputProps
                                             }: IssueTemplateLookupProps) {
     const dispatch = useAppDispatch();
     const templates = useAppSelector(selectTemplatesList);

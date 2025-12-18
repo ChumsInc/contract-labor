@@ -1,5 +1,5 @@
 import React, {useEffect, useId} from 'react';
-import FormControl, {FormControlProps} from "react-bootstrap/FormControl";
+import FormControl, {type FormControlProps} from "react-bootstrap/FormControl";
 import {useAppDispatch, useAppSelector} from "@/app/configureStore";
 import {selectMaxDate, selectMinDate, setMinDate} from "@/ducks/issue-history";
 import InputGroup from "react-bootstrap/InputGroup";

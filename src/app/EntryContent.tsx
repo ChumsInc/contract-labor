@@ -1,10 +1,7 @@
-import React, {useEffect, useState} from 'react';
+import {useEffect, useState} from 'react';
 import WorkTicketList from "@/components/work-ticket-list/WorkTicketList";
 import CurrentIssueList from "@/components/issue-list/CurrentIssueList";
 import {Nav} from "react-bootstrap";
-import CLIssueTabs from "@/components/CLIssueTabs";
-import CLIssueForm from "@/components/issue-entry/CLIssueForm";
-import CLReceiptForm from "@/components/receipt-entry/CLReceiptForm";
 import {useAppSelector} from "@/app/configureStore";
 import {selectCurrentIssueHeader} from "@/ducks/issue-entry/issueEntrySlice";
 import {ErrorBoundary} from "react-error-boundary";
@@ -13,7 +10,7 @@ import {Outlet} from "react-router";
 
 const EntryContent = () => {
     const current = useAppSelector(selectCurrentIssueHeader);
-    const [activeKey, setActiveKey] = React.useState<string | null>('issue-list');
+    const [activeKey, setActiveKey] = useState<string | null>('issue-list');
     const [tab, setTab] = useState<'issue' | 'receive' | string>('issue');
 
     useEffect(() => {
@@ -39,7 +36,7 @@ const EntryContent = () => {
                     {activeKey === 'work-ticket-list' && (<WorkTicketList/>)}
                 </div>
                 <div className="col-6">
-                    <Outlet />
+                    <Outlet/>
                 </div>
             </div>
         </ErrorBoundary>

@@ -1,5 +1,5 @@
-import React, {ChangeEvent} from 'react';
-import FormControl, {FormControlProps} from "react-bootstrap/FormControl";
+import {type ChangeEvent} from 'react';
+import FormControl, {type FormControlProps} from "react-bootstrap/FormControl";
 
 export interface IssueQuantityInputProps extends FormControlProps{
     quantity: number | string;

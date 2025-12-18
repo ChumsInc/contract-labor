@@ -2,8 +2,8 @@ import React, {useId} from 'react';
 import {useAppSelector} from "@/app/configureStore";
 import {selectVendorList} from "@/ducks/vendors";
 import {sortVendors} from "@/ducks/vendors/utils";
-import InputGroup, {InputGroupProps} from "react-bootstrap/InputGroup";
-import FormSelect, {FormSelectProps} from 'react-bootstrap/FormSelect'
+import InputGroup, {type InputGroupProps} from "react-bootstrap/InputGroup";
+import FormSelect, {type FormSelectProps} from 'react-bootstrap/FormSelect'
 
 export interface VendorSelectProps extends FormSelectProps {
     selectAll?: boolean;

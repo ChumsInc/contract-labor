@@ -1,11 +1,11 @@
-import React, {ChangeEvent, useId} from 'react';
+import React, {type ChangeEvent, useId} from 'react';
 import {useAppDispatch, useAppSelector} from "@/app/configureStore";
 import {
     selectIssueHeader,
     updateQuantityReceived
 } from "@/ducks/issue-entry/issueEntrySlice";
 import InputGroup from "react-bootstrap/InputGroup";
-import FormControl, {FormControlProps} from "react-bootstrap/FormControl";
+import FormControl, {type FormControlProps} from "react-bootstrap/FormControl";
 
 export interface IssueQuantityProps extends FormControlProps {
     containerClassName?: string;
