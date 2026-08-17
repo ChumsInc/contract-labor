@@ -18,6 +18,7 @@ import {
     type PayloadAction
 } from "@reduxjs/toolkit";
 import {
+    getMaxDueDays,
     loadCLIssueEntry,
     receiveCLIssue,
     removeCLIssueEntry,
@@ -362,6 +363,11 @@ const issueEntrySlice = createSlice({
                     issueDetailAdapter.removeAll(state);
                 }
             })
+            .addCase(getMaxDueDays.fulfilled, (state,action) => {
+                if (action.payload) {
+                    state.maxDueDays = action.payload
+                }
+            })
 
     },
     selectors: {
@@ -371,6 +377,7 @@ const issueEntrySlice = createSlice({
         selectCurrentIssueDetail: (state) => issueDetailSelectors.selectAll(state),
         selectCurrentIssueStatus: (state) => state.status,
         selectEntryVendorNo: (state) => state.vendorNo,
+        selectMaxDueDays: (state) => state.maxDueDays,
     }
 });
 
@@ -394,7 +401,8 @@ export const {
     selectCurrentIssueStatus,
     selectCurrentIssueId,
     selectEntryVendorNo,
-    selectIssueHeader
+    selectIssueHeader,
+    selectMaxDueDays,
 } = issueEntrySlice.selectors;
 
 export const selectSortedDetail = createSelector(
