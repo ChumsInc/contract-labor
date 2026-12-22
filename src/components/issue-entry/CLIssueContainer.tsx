@@ -1,4 +1,4 @@
-import {useEffect, useState} from 'react';
+import {startTransition, useEffect, useState} from 'react';
 import {useParams} from "react-router";
 import Alert from "react-bootstrap/Alert";
 import {useAppDispatch, useAppSelector} from "@/app/configureStore";
@@ -11,18 +11,21 @@ import {isCLIssue} from "@/utils/issue";
 
 export default function CLIssueContainer() {
     const dispatch = useAppDispatch();
-    const {vendor, id} = useParams();
+    const {vendor, id} = useParams<{ vendor: string; id: string }>();
     const [tab, setTab] = useState<'issue' | 'receive' | string>('issue');
     const current = useAppSelector(selectCurrentIssueHeader);
 
     useEffect(() => {
-        if (id === 'new') {
-            dispatch(setNewEntry(newCLEntry(vendor)));
-            return;
-        }
-        if (id) {
-            dispatch(loadCLIssueEntry(+id));
-        }
+        startTransition(async () => {
+            if (id?.toLowerCase() === 'new') {
+                dispatch(setNewEntry(newCLEntry(vendor)));
+                return;
+            }
+            if (!id || isNaN(+id)) {
+                return;
+            }
+            await dispatch(loadCLIssueEntry(+id));
+        })
     }, [vendor, id]);
 
     return (

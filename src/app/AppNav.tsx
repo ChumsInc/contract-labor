@@ -5,7 +5,7 @@ export default function AppNav() {
     const location = useLocation();
 
     return (
-        <Nav variant="pills" accessKey={location.pathname} className="mb-3">
+        <Nav variant="pills" activeKey={location.pathname} className="mb-3">
             <Nav.Item>
                 <Nav.Link as={NavLink} to="/entry" eventKey="/entry">
                     <span className="bi-card-checklist me-1" aria-hidden="true"/> Issue/Receive

@@ -7,7 +7,6 @@ import dayjs from "dayjs";
 import {fields} from "@/components/issue-list/issueListFields";
 import {selectFilteredIssueList, selectSort, setSort} from "@/ducks/issue-list/issueListSlice";
 import IssueListFilters from "@/components/issue-list/IssueListFilters";
-import {setCurrentWorkTicket} from "@/ducks/work-ticket/actions";
 import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
 import CLIssueListPrintButton from "@/components/issue-entry/CLIssueListPrintButton";
@@ -45,10 +44,9 @@ export default function CurrentIssueList() {
         setRowsPerPage(rowsPerPage);
     }
 
-    const rowSelectHandler = (row: CLIssue) => {
-        dispatch(setCurrentWorkTicket(row.WorkTicketNo));
+    const rowSelectHandler = async (row: CLIssue) => {
         navigate(generatePath('/entry/:vendorNo/:id', {vendorNo: row.VendorNo, id: row.id.toString()}))
-
+        // dispatch(setCurrentWorkTicket(row.WorkTicketNo));
     }
 
     const sortChangeHandler = (sort: SortProps<CLIssue>) => dispatch(setSort(sort));

@@ -64,7 +64,7 @@ export async function fetchItemLookup(arg: string): Promise<SearchItem | null> {
 
 export async function postReceiveCLIssue(arg: ReceiveCLIssueProps): Promise<CLIssueResponse> {
     try {
-        const url = '/api/v2/production/contract-labor/issue/:id/receive.json'
+        const url = '/api/v2/production/contract-labor/issue/:id/receipt.json'
             .replace(':id', encodeURIComponent(arg.id.toString()));
         const body = JSON.stringify(arg);
         const res = await fetchJSON<CLIssueResponse>(url, {method: 'POST', body});
@@ -87,7 +87,7 @@ export async function postReceiveCLIssue(arg: ReceiveCLIssueProps): Promise<CLIs
 
 export async function deleteCLReceipt(arg: number | string): Promise<CLIssueResponse> {
     try {
-        const url = '/api/v2/production/contract-labor/issue/:id/receive.json'
+        const url = '/api/v2/production/contract-labor/issue/:id/receipt.json'
             .replace(':id', encodeURIComponent(arg));
         const res = await fetchJSON<CLIssueResponse>(url, {method: 'DELETE'});
         if (!res) {
