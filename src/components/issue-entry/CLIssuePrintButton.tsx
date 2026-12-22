@@ -21,7 +21,7 @@ function getUrl(current: CLIssue | CLIssueEntry): string | null {
     }
     const params = new URLSearchParams();
     params.set('now', new Date().valueOf().toString(36));
-    return `/api/operations/production/contract-labor/issue/:id.pdf?${params.toString()}`
+    return `/api/v2/production/contract-labor/issue/:id.pdf?${params.toString()}`
         .replace(':id', encodeURIComponent(current.id));
 
 }

@@ -1,8 +1,6 @@
 import {type InputHTMLAttributes, useId} from 'react';
-import {useAppDispatch, useAppSelector} from "@/app/configureStore";
-import {selectCurrentIssueHeader, setEntryTemplate, updateCurrentEntry} from "@/ducks/issue-entry/issueEntrySlice";
-import IssueTemplateLookup from "@/components/issue-entry/IssueTemplateLookup";
-import type {CLIssueEntry, WorkTemplate} from "chums-types";
+import {useAppSelector} from "@/app/configureStore";
+import {selectCurrentIssueHeader} from "@/ducks/issue-entry/issueEntrySlice";
 import InputGroup from "react-bootstrap/InputGroup";
 import FormControl, {type FormControlProps} from "react-bootstrap/FormControl";
 
@@ -11,32 +9,8 @@ export interface IssueTemplateProps extends InputHTMLAttributes<HTMLInputElement
 }
 
 export default function IssueTemplate({inputProps}: IssueTemplateProps) {
-    const dispatch = useAppDispatch();
     const _id = useId();
     const current = useAppSelector(selectCurrentIssueHeader);
-
-    const valueChangeHandler = (field: keyof CLIssueEntry) => (value: string) => {
-        switch (field) {
-            case 'TemplateNo':
-                dispatch(updateCurrentEntry({[field]: value}));
-                return;
-        }
-    }
-
-    const selectTemplateHandler = (template: WorkTemplate | null) => {
-        dispatch(setEntryTemplate(template));
-    }
-
-    if (!current.WorkTicketNo) {
-        return (
-            <div className="mb-1">
-                <IssueTemplateLookup templateNo={current.TemplateNo}
-                                     onChange={valueChangeHandler('TemplateNo')}
-                                     onSelectTemplate={selectTemplateHandler}
-                />
-            </div>
-        )
-    }
 
     return (
         <InputGroup className="mb-1" size="sm">

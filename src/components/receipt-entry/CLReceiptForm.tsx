@@ -39,7 +39,7 @@ export default function CLReceiptForm() {
         if (!payload || !payload.issue?.WorkTicketKey) {
             return;
         }
-        dispatch(setWorkTicketStatus({WorkTicketKey: payload.issue.WorkTicketKey, action: 'cl', nextStatus: 2}))
+        dispatch(setWorkTicketStatus({workTicketKey: payload.issue.WorkTicketKey, action: 'cl', nextStatus: 2}))
         navigate(generatePath('/entry/:vendor/new', {vendor: params.vendor ?? ''}));
     }
 
@@ -53,7 +53,7 @@ export default function CLReceiptForm() {
             if (!payload || !payload.issue?.WorkTicketKey) {
                 return;
             }
-            dispatch(setWorkTicketStatus({WorkTicketKey: payload.issue.WorkTicketKey, action: 'cl', nextStatus: 1}))
+            dispatch(setWorkTicketStatus({workTicketKey: payload.issue.WorkTicketKey, action: 'cl', nextStatus: 1}))
             navigate(generatePath('/entry/:vendor/new', {vendor: params.vendor ?? ''}));
         }
     }

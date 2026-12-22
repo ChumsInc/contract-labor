@@ -1,6 +1,7 @@
 import type {SortProps} from "@chumsinc/sortable-tables";
-import type {WorkTicketStatusEntry, WorkTicketStatusGroup, WorkTicketWorkStatusItem} from "chums-types";
+import type {WorkTicketStatusEntry, WorkTicketWorkStatusItem} from "chums-types";
 import Decimal from "decimal.js";
+import type {WorkTicketStatusRecord} from "chums-types/production";
 
 const wtStatusEntrySorter = (a: WorkTicketStatusEntry | undefined, b: WorkTicketStatusEntry | undefined) => {
     return (a?.style ?? 0) === (b?.style ?? 0)
@@ -14,7 +15,7 @@ const defaultWTStatusSorter = (a: WorkTicketWorkStatusItem, b: WorkTicketWorkSta
 export const wtStatusSorter = ({
                                    field,
                                    ascending
-                               }: SortProps<WorkTicketWorkStatusItem> | SortProps<WorkTicketStatusGroup>) =>
+                               }: SortProps<WorkTicketWorkStatusItem> | SortProps<WorkTicketStatusRecord>) =>
     (a: WorkTicketWorkStatusItem, b: WorkTicketWorkStatusItem) => {
         const sortMod = ascending ? 1 : -1;
         switch (field) {

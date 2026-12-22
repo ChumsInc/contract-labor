@@ -3,7 +3,7 @@ import {fetchJSON} from "@chumsinc/ui-utils";
 
 export async function fetchCurrentIssueList(): Promise<CLIssue[]> {
     try {
-        const url = '/api/operations/production/contract-labor/issue/current.json'
+        const url = '/api/v2/production/contract-labor/issue/current.json';
         const res = await fetchJSON<{ issue: CLIssue[] }>(url, {cache: 'no-cache'});
         return res?.issue ?? [];
     } catch (err: unknown) {

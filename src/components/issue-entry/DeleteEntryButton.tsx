@@ -32,7 +32,7 @@ const DeleteEntryButton = () => {
         setShow(false);
         await dispatch(removeCLIssueEntry(current))
         if (isCLIssue(current) && current.WorkTicketKey) {
-            await dispatch(setWorkTicketStatus({WorkTicketKey: current.WorkTicketKey, action: 'cl', nextStatus: 0}))
+            await dispatch(setWorkTicketStatus({workTicketKey: current.WorkTicketKey, action: 'cl', nextStatus: 0}))
         }
         navigate(`/entry/${params.vendor}/new`);
     }

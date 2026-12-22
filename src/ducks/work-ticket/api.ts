@@ -4,8 +4,9 @@ import type {PostWorkTicketStatusProps} from "@/src/types";
 
 export async function fetchWorkTicket(arg: string): Promise<WorkTicketResponse | null> {
     try {
-        const url = `/api/operations/production/contract-labor/work-ticket/:workTicketNo.json`
-            .replace(':workTicketNo', encodeURIComponent(arg));
+        const params = new URLSearchParams();
+        params.set('workTicketNo', arg);
+        const url = `/api/v2/production/contract-labor/work-ticket.json?${params.toString()}`;
         return await fetchJSON<WorkTicketResponse>(url, {cache: 'no-cache'});
     } catch (err: unknown) {
         if (err instanceof Error) {
@@ -20,9 +21,10 @@ export async function fetchWorkTicket(arg: string): Promise<WorkTicketResponse |
 export async function fetchWorkTickets(): Promise<WorkTicketWorkStatusItem[]> {
     try {
         const params = new URLSearchParams({loc: 'HUR'})
-        const url = `/api/operations/production/work-ticket/status.json?${params.toString()}`;
-        const res = await fetchJSON<{ result: WorkTicketWorkStatusItem[] }>(url, {cache: 'no-cache'});
-        return res?.result?.filter(row => row.WorkCenters.includes('CON')) ?? [];
+        const url = `/api/v2/production/work-ticket/status.json?${params.toString()}`;
+        const res = await fetchJSON<{ rows: WorkTicketWorkStatusItem[] }>(url, {cache: 'no-cache'});
+        return res?.rows ?? [];
+
     } catch (err: unknown) {
         if (err instanceof Error) {
             console.debug("fetchWorkTickets()", err.message);
@@ -35,7 +37,7 @@ export async function fetchWorkTickets(): Promise<WorkTicketWorkStatusItem[]> {
 
 export async function fetchWorkTicketGroups(): Promise<WorkTicketGroup[]> {
     try {
-        const url = '/api/operations/production/work-ticket/status/groups.json?loc=HUR';
+        const url = '/api/v2/production/work-ticket/status/groups.json?loc=HUR';
         const res = await fetchJSON<WorkTicketGroup[]>(url, {cache: 'no-cache'});
         return res ?? [];
     } catch (err: unknown) {
@@ -50,8 +52,10 @@ export async function fetchWorkTicketGroups(): Promise<WorkTicketGroup[]> {
 
 export async function postWorkTicketStatus(arg: PostWorkTicketStatusProps): Promise<WorkTicketWorkStatusItem | null> {
     try {
-        const url = '/api/operations/production/work-ticket/status/:workTicketKey/:action.json'
-            .replace(':workTicketKey', encodeURIComponent(arg.WorkTicketKey))
+        const params = new URLSearchParams();
+        params.set('loc', 'HUR');
+        const url = `/api/v2/production/work-ticket/:workTicketKey/status/:action.json?${params.toString()}`
+            .replace(':workTicketKey', encodeURIComponent(arg.workTicketKey))
             .replace(':action', encodeURIComponent(arg.action));
         const body = JSON.stringify(arg);
         const res = await fetchJSON<{ status: WorkTicketWorkStatusItem | null }>(url, {method: 'POST', body});

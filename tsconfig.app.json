@@ -6,17 +6,17 @@
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "module": "ESNext",
     "skipLibCheck": true,
-    "baseUrl": "./src",
     "paths": {
-      "@/src/*": ["./*"],
-      "@/api/*": ["./api/*"],
-      "@/app/*": ["./app/*"],
-      "@/components/*": ["./components/*"],
-      "@/ducks/*": ["./ducks/*"],
-      "@/hooks/*": ["./hooks/*"],
-      "@/slices/*": ["./slices/*"],
-      "@/types/*": ["./types/*"],
-      "@/utils/*": ["./utils/*"]
+      "@/src/*": ["./src/*"],
+      "@/api/*": ["./src/api/*"],
+      "@/app/*": ["./src/app/*"],
+      "@/components/*": ["./src/components/*"],
+      "@/ducks/*": ["./src/ducks/*"],
+      "@/hooks/*": ["./src/hooks/*"],
+      "@/slices/*": ["./src/slices/*"],
+      "@/types/*": ["./src/types/*"],
+      "@/utils/*": ["./src/utils/*"],
+      "chums-types/*": ["../chums-types/src/*"]
     },
 
     /* Bundler mode */

@@ -1,12 +1,18 @@
 import {createAction, createAsyncThunk} from "@reduxjs/toolkit";
 import type {CLIssue, CLIssueDetail, CLIssueEntry, CLIssueResponse} from "chums-types";
 import {type RootState} from "@/app/configureStore";
-import {selectCurrentIssueDetail, selectCurrentIssueHeader, selectCurrentIssueStatus} from "./issueEntrySlice";
+import {
+    selectCurrentIssueDetail,
+    selectCurrentIssueHeader,
+    selectCurrentIssueStatus,
+    selectDaysStatus
+} from "./issueEntrySlice";
 import {deleteCLIssue, deleteCLReceipt, fetchCLIssue, fetchMaxDueDays, postCLIssue, postReceiveCLIssue} from "./api";
 import dayjs from "dayjs";
 import {isCLIssue} from "@/utils/issue";
 import Decimal from "decimal.js";
 import {calcCostReceived} from "@/ducks/issue-entry/utils";
+import type {CLIssueBody} from "chums-types/production/contract-labor";
 
 export const setIssueDate = createAction('issueEntry/setIssueDate', (date: Date | string | undefined) => {
     const issueDate = date && dayjs(date).isValid()
@@ -35,7 +41,7 @@ export const loadCLIssueEntry = createAsyncThunk<CLIssueResponse | null, CLIssue
 
 
 
-export const saveCLIssueEntry = createAsyncThunk<CLIssueResponse | null, CLIssueEntry, { state: RootState }>(
+export const saveCLIssueEntry = createAsyncThunk<CLIssueResponse | null, CLIssueBody, { state: RootState }>(
     'issueEntry/save',
     async (arg) => {
         return await postCLIssue(arg);
@@ -116,5 +122,11 @@ export const getMaxDueDays = createAsyncThunk<number, void, {state:RootState}>(
     'issueEntry/getMaxDueDays',
     async () => {
         return fetchMaxDueDays();
+    },
+    {
+        condition: (_, {getState}) => {
+            const state = getState() as RootState;
+            return selectDaysStatus(state) === 'idle';
+        }
     }
 )

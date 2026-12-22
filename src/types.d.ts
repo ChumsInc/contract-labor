@@ -1,5 +1,5 @@
 export interface PostWorkTicketStatusProps {
-    WorkTicketKey: string;
+    workTicketKey: string;
     action: string;
     nextStatus: number;
 }

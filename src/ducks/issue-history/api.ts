@@ -36,7 +36,7 @@ function parseSearchParams(arg: CLIssueSearchParams): URLSearchParams {
 export async function fetchIssueSearch(arg: CLIssueSearchParams): Promise<CLIssue[]> {
     try {
         const params = parseSearchParams(arg);
-        const url = `/api/operations/production/contract-labor/issue/search.json?${params.toString()}`
+        const url = `/api/v2/production/contract-labor/issue/search.json?${params.toString()}`
         const res = await fetchJSON<CLIssue[]>(url, {cache: 'no-cache'});
         return res ?? [];
     } catch (err: unknown) {

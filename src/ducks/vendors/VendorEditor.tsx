@@ -5,7 +5,7 @@ import Alert from "react-bootstrap/Alert";
 import {Form, FormText, Stack} from "react-bootstrap";
 import FormCheck from "react-bootstrap/FormCheck";
 import type {CLVendor} from "chums-types";
-import {createNewVendor, updateVendor, selectCurrentVendor} from "@/ducks/vendors/index";
+import {createNewVendor, updateVendor, selectCurrentVendor, setCurrentVendor} from "@/ducks/vendors/index";
 import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
 import InputGroup from "react-bootstrap/InputGroup";
@@ -47,12 +47,20 @@ const VendorEditor = () => {
         }
         dispatch(saveVendor(current));
     }
+    const cancelHandler = () => {
+        dispatch(setCurrentVendor(null));
+    }
 
     if (!current) {
         return (
-            <div>
-                <button type="button" className="btn btn-outline-primary" onClick={newVendorHandler}>New Vendor</button>
-            </div>
+            <Row className="g-5">
+                <Col>
+                    <h2>Vendor Editor</h2>
+                </Col>
+                <Col xs="auto">
+                    <Button type="button" variant="outline-primary" size="sm" onClick={newVendorHandler}>New Vendor</Button>
+                </Col>
+            </Row>
         )
     }
 
@@ -89,6 +97,9 @@ const VendorEditor = () => {
                         </Col>
                     </Form.Group>
                     <Stack direction="horizontal" gap={3} className="justify-content-end">
+                        <Button type="button" size="sm" variant="outline-secondary" onClick={cancelHandler}>
+                            Cancel
+                        </Button>
                         <Button type="button" size="sm" variant="outline-secondary" onClick={newVendorHandler}>
                             New Vendor
                         </Button>

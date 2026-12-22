@@ -13,6 +13,7 @@ import Col from "react-bootstrap/Col";
 import CLIssueListPrintButton from "@/components/issue-entry/CLIssueListPrintButton";
 import type {CLIssue} from "chums-types";
 import {generatePath, useNavigate} from "react-router";
+import Alert from "react-bootstrap/Alert";
 
 const rowClassName = (row: CLIssue): string => {
     const today = new Date();
@@ -62,6 +63,7 @@ export default function CurrentIssueList() {
                                rowClassName={rowClassName} onSelectRow={rowSelectHandler}
                                keyField="id"/>
             </div>
+            {!list.length && <Alert variant="info">No current work issued.</Alert>}
             <Row>
                 <Col sm="auto">
                     <CLIssueListPrintButton/>

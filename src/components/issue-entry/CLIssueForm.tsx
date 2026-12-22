@@ -1,4 +1,4 @@
-import React, {type ChangeEvent, type FormEvent} from 'react';
+import React, {type ChangeEvent} from 'react';
 import {useAppDispatch, useAppSelector} from "@/app/configureStore";
 import {
     selectCurrentIssueDetail,
@@ -42,15 +42,14 @@ const CLIssueForm = () => {
     const [print, setPrint] = React.useState(false);
 
 
-    const submitHandler = async (ev: FormEvent) => {
-        ev.preventDefault();
+    const submitHandler = async () => {
         const detail = (lines as CLIssueEntryDetail[]).filter(line => line.selected);
         const res = await dispatch(saveCLIssueEntry({...current, detail}));
         const payload: CLIssueResponse | null = res.payload as CLIssueResponse ?? null
         if (!payload || !payload.issue?.WorkTicketKey) {
             return;
         }
-        await dispatch(setWorkTicketStatus({WorkTicketKey: payload.issue.WorkTicketKey, action: 'cl', nextStatus: 1}));
+        await dispatch(setWorkTicketStatus({workTicketKey: payload.issue.WorkTicketKey, action: 'cl', nextStatus: 1}));
         setPrint(true);
     }
 
@@ -68,7 +67,7 @@ const CLIssueForm = () => {
 
 
     return (
-        <form onSubmit={submitHandler}>
+        <form action={submitHandler}>
             <Row className="g-3">
                 <Col xs={12} md={6}>
                     <Row className="g-3 mb-1">

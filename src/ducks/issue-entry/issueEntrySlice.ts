@@ -1,14 +1,3 @@
-import type {
-    CLIssue,
-    CLIssueDetail,
-    CLIssueEntry,
-    CLIssueEntryDetail,
-    Editable,
-    SortProps,
-    WorkTemplate,
-    WorkTicketResponse,
-    WorkTicketStep
-} from "chums-types";
 import {
     type CaseReducer,
     createEntityAdapter,
@@ -33,6 +22,7 @@ import dayjs from "dayjs";
 import {dismissAlert} from "@chumsinc/alert-list";
 import {filterVendorNo} from "@/ducks/issue-list/issueListSlice";
 import {isCLIssue} from "@/utils/issue";
+import type {CLIssueBody} from "chums-types/production/contract-labor";
 
 
 const issueDetailAdapter = createEntityAdapter<(CLIssueEntryDetail | CLIssueDetail) & Editable, string>({
@@ -45,14 +35,15 @@ const issueDetailSelectors = issueDetailAdapter.getSelectors();
 export interface IssueEntryState {
     issueId: number;
     vendorNo: string;
-    header: (CLIssueEntry | CLIssue) & Editable;
+    header: (CLIssueBody | CLIssue) & Editable;
     status: 'loading' | 'saving' | 'deleting' | 'idle' | 'rejected';
+    daysStatus: 'loading' | 'idle' | 'rejected';
     maxDueDays: number;
 }
 
 export const defaultDetailSort: SortProps<CLIssueEntryDetail> = {field: 'StepNo', ascending: true};
 
-const emptyCLEntry: CLIssueEntry = {
+const emptyCLEntry: CLIssueBody = {
     id: 0,
     VendorNo: '',
     WorkTicketNo: '',
@@ -66,7 +57,7 @@ const emptyCLEntry: CLIssueEntry = {
     DateDue: null,
     Notes: '',
 }
-export const newCLEntry = (vendorNo?: string): CLIssueEntry => ({
+export const newCLEntry = (vendorNo?: string): CLIssueBody => ({
     id: 0,
     VendorNo: vendorNo ?? '',
     WorkTicketNo: '',
@@ -103,6 +94,7 @@ export const initialState = (): IssueEntryState => ({
     },
     status: 'idle',
     maxDueDays: 14,
+    daysStatus: 'idle',
 })
 
 const updateHeaderCosts: CaseReducer<IssueEntryState & EntityState<CLIssueEntryDetail & Editable, string>> = (state) => {
@@ -126,7 +118,7 @@ const issueEntrySlice = createSlice({
             issueDetailAdapter.addOne(state, action.payload);
             updateHeaderCosts(state, action);
         },
-        setNewEntry: (state, action: PayloadAction<CLIssueEntry>) => {
+        setNewEntry: (state, action: PayloadAction<CLIssueBody>) => {
             state.header = action.payload;
             issueDetailAdapter.removeAll(state);
         },
@@ -168,7 +160,7 @@ const issueEntrySlice = createSlice({
             });
             updateHeaderCosts(state, action);
         },
-        updateCurrentEntry: (state, action: PayloadAction<Partial<CLIssueEntry | CLIssue>>) => {
+        updateCurrentEntry: (state, action: PayloadAction<Partial<CLIssueBody | CLIssue>>) => {
             state.header = {...state.header, ...action.payload, changed: true};
             updateHeaderCosts(state, action);
         },
@@ -363,10 +355,20 @@ const issueEntrySlice = createSlice({
                     issueDetailAdapter.removeAll(state);
                 }
             })
-            .addCase(getMaxDueDays.fulfilled, (state,action) => {
-                if (action.payload) {
-                    state.maxDueDays = action.payload
+            .addAsyncThunk(getMaxDueDays, {
+                pending: (state) => {
+                    state.daysStatus = 'loading'
+                },
+                fulfilled: (state, action) => {
+                    state.daysStatus = 'idle'
+                    if (action.payload) {
+                        state.maxDueDays = action.payload
+                    }
+                },
+                rejected: (state) => {
+                    state.daysStatus = 'rejected'
                 }
+
             })
 
     },
@@ -378,6 +380,7 @@ const issueEntrySlice = createSlice({
         selectCurrentIssueStatus: (state) => state.status,
         selectEntryVendorNo: (state) => state.vendorNo,
         selectMaxDueDays: (state) => state.maxDueDays,
+        selectDaysStatus: (state) => state.daysStatus,
     }
 });
 
@@ -403,6 +406,7 @@ export const {
     selectEntryVendorNo,
     selectIssueHeader,
     selectMaxDueDays,
+    selectDaysStatus
 } = issueEntrySlice.selectors;
 
 export const selectSortedDetail = createSelector(

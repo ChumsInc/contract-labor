@@ -1,7 +1,7 @@
 import type {WorkTemplate} from "chums-types";
-import {createEntityAdapter, createSelector, createSlice} from "@reduxjs/toolkit";
+import {createEntityAdapter, createSlice} from "@reduxjs/toolkit";
 import {loadTemplate, loadTemplates} from "./actions";
-import {isStepsList, workTemplateSorter} from "./utils";
+import {isStepsList} from "./utils";
 
 const templateKey = (arg: WorkTemplate) => `${arg.TemplateNo}:${arg.RevisionNo}`;
 
@@ -84,13 +84,5 @@ export const {
     selectTemplatesLoading
 } = templatesSlice.selectors;
 
-export const selectFilteredTemplates = createSelector(
-    [selectTemplatesList, selectTemplateSearch],
-    (list, search) => {
-        const _search = search.toLowerCase();
-        return list.filter(t => t.TemplateNo.toLowerCase().includes(_search))
-            .sort(workTemplateSorter);
-    }
-)
 
 export default templatesSlice;

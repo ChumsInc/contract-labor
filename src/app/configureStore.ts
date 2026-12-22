@@ -13,9 +13,11 @@ import workStatusGroupSlice from "@/ducks/work-ticket/statusGroupsSlice";
 import stepsSlice from "@/ducks/dl-steps/stepsSlice";
 import issueHistorySlice from "@/ducks/issue-history";
 import vendorsSlice from "../ducks/vendors";
+import apiStatusSlice from "@/ducks/api-status";
 
 const rootReducer = combineReducers({
     [alertsSlice.reducerPath]: alertsSlice.reducer,
+    [apiStatusSlice.reducerPath]: apiStatusSlice.reducer,
     [issueEntrySlice.reducerPath]: issueEntrySlice.reducer,
     [templatesSlice.reducerPath]: templatesSlice.reducer,
     [vendorsSlice.reducerPath]: vendorsSlice.reducer,

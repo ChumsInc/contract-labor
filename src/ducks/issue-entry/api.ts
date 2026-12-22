@@ -1,10 +1,11 @@
-import type {CLIssueEntry, CLIssueResponse, SearchItem} from "chums-types";
+import type {CLIssueResponse, SearchItem} from "chums-types";
 import {fetchJSON} from "@chumsinc/ui-utils";
 import type {ReceiveCLIssueProps} from "@/ducks/issue-entry/actions";
+import type {CLIssueBody} from "chums-types/production/contract-labor";
 
 export async function fetchCLIssue(arg: number): Promise<CLIssueResponse | null> {
     try {
-        const url = `/api/operations/production/contract-labor/issue/${encodeURIComponent(arg)}.json`;
+        const url = `/api/v2/production/contract-labor/issue/${encodeURIComponent(arg)}.json`;
         return await fetchJSON<CLIssueResponse>(url, {cache: 'no-cache'});
     } catch (err: unknown) {
         if (err instanceof Error) {
@@ -16,9 +17,9 @@ export async function fetchCLIssue(arg: number): Promise<CLIssueResponse | null>
     }
 }
 
-export async function postCLIssue(arg: CLIssueEntry): Promise<CLIssueResponse | null> {
+export async function postCLIssue(arg: CLIssueBody): Promise<CLIssueResponse | null> {
     try {
-        const url = `/api/operations/production/contract-labor/issue.json`;
+        const url = `/api/v2/production/contract-labor/issue.json`;
         return await fetchJSON<CLIssueResponse>(url, {method: 'POST', body: JSON.stringify(arg)});
     } catch (err: unknown) {
         if (err instanceof Error) {
@@ -32,7 +33,7 @@ export async function postCLIssue(arg: CLIssueEntry): Promise<CLIssueResponse | 
 
 export async function deleteCLIssue(arg: number): Promise<void> {
     try {
-        const url = '/api/operations/production/contract-labor/issue/:id.json'
+        const url = '/api/v2/production/contract-labor/issue/:id.json'
             .replace(':id', encodeURIComponent(arg));
         await fetchJSON(url, {method: 'DELETE'});
     } catch (err: unknown) {
@@ -63,7 +64,7 @@ export async function fetchItemLookup(arg: string): Promise<SearchItem | null> {
 
 export async function postReceiveCLIssue(arg: ReceiveCLIssueProps): Promise<CLIssueResponse> {
     try {
-        const url = '/api/operations/production/contract-labor/issue/:id/receive.json'
+        const url = '/api/v2/production/contract-labor/issue/:id/receive.json'
             .replace(':id', encodeURIComponent(arg.id.toString()));
         const body = JSON.stringify(arg);
         const res = await fetchJSON<CLIssueResponse>(url, {method: 'POST', body});
@@ -86,7 +87,7 @@ export async function postReceiveCLIssue(arg: ReceiveCLIssueProps): Promise<CLIs
 
 export async function deleteCLReceipt(arg: number | string): Promise<CLIssueResponse> {
     try {
-        const url = '/api/operations/production/contract-labor/issue/:id/receive.json'
+        const url = '/api/v2/production/contract-labor/issue/:id/receive.json'
             .replace(':id', encodeURIComponent(arg));
         const res = await fetchJSON<CLIssueResponse>(url, {method: 'DELETE'});
         if (!res) {
@@ -107,7 +108,7 @@ export async function deleteCLReceipt(arg: number | string): Promise<CLIssueResp
 
 export async function fetchMaxDueDays(): Promise<number> {
     try {
-        const url = '/api/operations/production/contract-labor/issue/max-due-days.json';
+        const url = '/api/v2/production/contract-labor/issue/max-due-days.json';
         const res = await fetchJSON<{ maxDays: number }>(url, {cache: 'no-cache'});
         return res?.maxDays ?? 0;
     } catch (err: unknown) {

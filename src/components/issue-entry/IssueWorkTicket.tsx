@@ -78,13 +78,13 @@ export default function IssueWorkTicket({inputProps, showDueDate, showMakeFor}: 
             const payload = wtResponse.payload as WorkTicketResponse;
             if (payload.header?.WorkTicketKey && payload.header.WorkTicketKey !== current.WorkTicketKey) {
                 await dispatch(setWorkTicketStatus({
-                    WorkTicketKey: current.WorkTicketKey ?? '',
+                    workTicketKey: current.WorkTicketKey ?? '',
                     action: 'cl',
                     nextStatus: 0
                 }));
                 dispatch(replaceWorkTicket(payload));
                 await dispatch(setWorkTicketStatus({
-                    WorkTicketKey: payload.header.WorkTicketKey,
+                    workTicketKey: payload.header.WorkTicketKey,
                     action: 'cl',
                     nextStatus: 0
                 }));

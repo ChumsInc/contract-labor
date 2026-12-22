@@ -1,4 +1,4 @@
-import {type FormEvent, useCallback, useEffect, useState} from 'react';
+import {useCallback, useEffect, useState} from 'react';
 import Row from "react-bootstrap/Row";
 import Col from "react-bootstrap/Col";
 import MinDateInput from "@/components/issue-history/MinDateInput";
@@ -34,9 +34,7 @@ export default function IssueHistoryActionBar() {
     const activityCode = useAppSelector(selectActivityCode);
 
     const [search, setSearch] = useState<CLIssueSearchOptions | null>(null);
-    const submitHandler = useCallback((ev: FormEvent) => {
-        ev.preventDefault();
-        console.log(search);
+    const submitHandler = useCallback(() => {
         if (!search) {
             return;
         }
@@ -57,7 +55,7 @@ export default function IssueHistoryActionBar() {
     }, [dateType, minDate, maxDate, vendorNo, itemCode, warehouseCode, activityCode]);
 
     return (
-        <Row className="g-3 mb-3" as="form" onSubmit={submitHandler}>
+        <Row className="g-3 mb-3" as="form" action={submitHandler}>
             <Col xs="auto">
                 <DateTypeSelect/>
             </Col>

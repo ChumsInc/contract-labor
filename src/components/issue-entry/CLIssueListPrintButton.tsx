@@ -32,17 +32,17 @@ export default function CLIssueListPrintButton() {
             return;
         }
         const params = new URLSearchParams();
+        params.set('vendorNo', vendorNo);
         params.set('minDate', dayjs(issueDate).format('YYYY-MM-DD'));
         params.set('maxDate', dayjs(issueDate).format('YYYY-MM-DD'));
         params.set('dateType', 'I');
         params.set('now', new Date().valueOf().toString(36));
-        const url = `/api/operations/production/contract-labor/issue/current/:vendorNo.html?${params.toString()}`
-            .replace(':vendorNo', encodeURIComponent(vendorNo));
+        const url = `/api/v2/production/contract-labor/issue/current.html?${params.toString()}`;
         setUrl(url);
     }, [vendorNo, issueDate, list]);
 
 
-    const handleClick = () => {
+    const handleClick = async () => {
         if (ref.current) {
             ref.current.contentWindow?.focus();
             ref.current.contentWindow?.print();

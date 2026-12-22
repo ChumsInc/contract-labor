@@ -3,7 +3,7 @@ import {fetchJSON} from "@chumsinc/ui-utils";
 
 export async function fetchTemplates():Promise<WorkTemplate[]> {
     try {
-        const url = `/api/operations/production/pm/templates.json?workCenter=CON`;
+        const url = `/api/v2/production/pm/templates.json?workCenter=CON`;
         const res = await fetchJSON<{templates: WorkTemplate[]}>(url);
         return res?.templates ?? [];
     } catch(err:unknown) {
@@ -18,7 +18,7 @@ export async function fetchTemplates():Promise<WorkTemplate[]> {
 
 export async function fetchTemplate(arg: string):Promise<WorkTemplate|null> {
     try {
-        const url = `/api/operations/production/pm/templates/:templateNo.json?workCenter=CON`
+        const url = `/api/v2/production/pm/templates/:templateNo.json`
             .replace(':templateNo', encodeURIComponent(arg));
         const res = await fetchJSON<{template: WorkTemplate|null}>(url);
         return res?.template ?? null;
