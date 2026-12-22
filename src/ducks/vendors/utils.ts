@@ -26,7 +26,6 @@ export const sortVendors = ({field, ascending}: SortProps<CLVendor>) => (a: CLVe
 
 export const emptyVendor: CLVendor = {
     id: 0,
-    Company: 'chums',
     VendorNo: '',
     VendorName: '',
     VendorNameOverride: '',

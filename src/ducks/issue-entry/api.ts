@@ -17,7 +17,7 @@ export async function fetchCLIssue(arg: number): Promise<CLIssueResponse | null>
     }
 }
 
-export async function postCLIssue(arg: CLIssueBody): Promise<CLIssueResponse | null> {
+export async function postCLIssue(arg: Omit<CLIssueBody, 'UserIssued'>): Promise<CLIssueResponse | null> {
     try {
         const url = `/api/v2/production/contract-labor/issue.json`;
         return await fetchJSON<CLIssueResponse>(url, {method: 'POST', body: JSON.stringify(arg)});

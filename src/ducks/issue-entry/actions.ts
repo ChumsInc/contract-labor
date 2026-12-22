@@ -41,7 +41,7 @@ export const loadCLIssueEntry = createAsyncThunk<CLIssueResponse | null, CLIssue
 
 
 
-export const saveCLIssueEntry = createAsyncThunk<CLIssueResponse | null, CLIssueBody, { state: RootState }>(
+export const saveCLIssueEntry = createAsyncThunk<CLIssueResponse | null, Omit<CLIssueBody, 'UserIssued'>, { state: RootState }>(
     'issueEntry/save',
     async (arg) => {
         return await postCLIssue(arg);

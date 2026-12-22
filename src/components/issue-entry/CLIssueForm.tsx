@@ -31,6 +31,7 @@ import AdditionalCLSteps from "@/components/issue-entry/AdditionalCLSteps";
 import DeleteEntryButton from "@/components/issue-entry/DeleteEntryButton";
 import RecalculateIssueStepsButton from "@/components/issue-entry/RecalculateIssueStepsButton";
 import Button from "react-bootstrap/Button";
+import type {CLIssue} from "chums-types/production";
 
 dayjs.extend(utc);
 
@@ -43,8 +44,20 @@ const CLIssueForm = () => {
 
 
     const submitHandler = async () => {
+        if (!current.VendorNo || !current.ItemCode || !current.TemplateNo || !current.WorkTicketNo || !current.DateIssued || !current.DateDue) {
+            return
+        }
         const detail = (lines as CLIssueEntryDetail[]).filter(line => line.selected);
-        const res = await dispatch(saveCLIssueEntry({...current, detail}));
+        const res = await dispatch(saveCLIssueEntry({
+            ...current,
+            VendorNo: current.VendorNo!,
+            TemplateNo: current.TemplateNo!,
+            ItemCode: current.ItemCode!,
+            WorkTicketNo: current.WorkTicketNo!,
+            WorkTicketKey: (current as CLIssue).WorkTicketKey ?? null,
+            DateIssued: current.DateIssued!,
+            DateDue: current.DateDue!,
+            detail}));
         const payload: CLIssueResponse | null = res.payload as CLIssueResponse ?? null
         if (!payload || !payload.issue?.WorkTicketKey) {
             return;

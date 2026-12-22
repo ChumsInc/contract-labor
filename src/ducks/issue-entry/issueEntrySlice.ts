@@ -22,7 +22,9 @@ import dayjs from "dayjs";
 import {dismissAlert} from "@chumsinc/alert-list";
 import {filterVendorNo} from "@/ducks/issue-list/issueListSlice";
 import {isCLIssue} from "@/utils/issue";
-import type {CLIssueBody} from "chums-types/production/contract-labor";
+import type {CLIssue, CLIssueBody, CLIssueDetail, CLIssueEntryDetail, WorkTicketStep} from "chums-types/production";
+import type {CLIssueEntry, Editable, WorkTemplate, WorkTicketResponse} from "chums-types";
+import type {SortProps} from "@chumsinc/sortable-tables";
 
 
 const issueDetailAdapter = createEntityAdapter<(CLIssueEntryDetail | CLIssueDetail) & Editable, string>({
@@ -35,7 +37,7 @@ const issueDetailSelectors = issueDetailAdapter.getSelectors();
 export interface IssueEntryState {
     issueId: number;
     vendorNo: string;
-    header: (CLIssueBody | CLIssue) & Editable;
+    header: (CLIssueEntry | CLIssue) & Editable;
     status: 'loading' | 'saving' | 'deleting' | 'idle' | 'rejected';
     daysStatus: 'loading' | 'idle' | 'rejected';
     maxDueDays: number;
@@ -43,33 +45,33 @@ export interface IssueEntryState {
 
 export const defaultDetailSort: SortProps<CLIssueEntryDetail> = {field: 'StepNo', ascending: true};
 
-const emptyCLEntry: CLIssueBody = {
+const emptyCLEntry: CLIssueEntry = {
     id: 0,
     VendorNo: '',
     WorkTicketNo: '',
-    TemplateNo: '',
     WarehouseCode: '',
     ItemCode: '',
-    QuantityIssued: 0,
-    CostIssued: 0,
-    UnitCost: 0,
-    DateIssued: null,
-    DateDue: null,
-    Notes: '',
-}
-export const newCLEntry = (vendorNo?: string): CLIssueBody => ({
-    id: 0,
-    VendorNo: vendorNo ?? '',
-    WorkTicketNo: '',
-    TemplateNo: '',
-    WarehouseCode: '',
-    ItemCode: '',
+    TemplateNo: null,
     QuantityIssued: 0,
     CostIssued: 0,
     UnitCost: 0,
     DateIssued: dayjs().format('YYYY-MM-DD'),
-    DateDue: null,
+    DateDue: dayjs().add(7, 'day').format('YYYY-MM-DD'),
     Notes: '',
+}
+export const newCLEntry = (vendorNo?: string): CLIssueEntry => ({
+    id: 0,
+    VendorNo: vendorNo ?? '',
+    WorkTicketNo: '',
+    WarehouseCode: '',
+    ItemCode: '',
+    TemplateNo: null,
+    QuantityIssued: 0,
+    CostIssued: 0,
+    UnitCost: 0,
+    DateIssued: dayjs().format('YYYY-MM-DD'),
+    DateDue: dayjs().add(7, 'day').format('YYYY-MM-DD'),
+    Notes: ''
 })
 
 export const emptyCLEntryDetail: CLIssueEntryDetail = {
@@ -118,7 +120,7 @@ const issueEntrySlice = createSlice({
             issueDetailAdapter.addOne(state, action.payload);
             updateHeaderCosts(state, action);
         },
-        setNewEntry: (state, action: PayloadAction<CLIssueBody>) => {
+        setNewEntry: (state, action: PayloadAction<CLIssueEntry>) => {
             state.header = action.payload;
             issueDetailAdapter.removeAll(state);
         },
